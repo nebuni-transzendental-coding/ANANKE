@@ -1,0 +1,25 @@
+# Node modules (future - the project has no dependencies)
+node_modules/
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+
+# Build outputs (future)
+dist/
+build/
+*.min.js
+
+# Logs
+*.log
+
+# Claude Code
+.claude/
+
+# Private / personal files (physically separated, never publish)
+private/

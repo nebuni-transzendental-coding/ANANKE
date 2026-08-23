@@ -1,0 +1,8 @@
+# The working tree is pure LF today and should stay that way. Without this file
+# a checkout on Windows would convert line endings per local core.autocrlf, and
+# the next commit from that machine would show every file as changed.
+* text=auto eol=lf
+
+*.js   text eol=lf
+*.md   text eol=lf
+*.json text eol=lf

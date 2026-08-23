@@ -1,0 +1,26 @@
+{
+  "name": "ananke",
+  "version": "0.0.1",
+  "description": "A virtual machine on which no single execution context can constitute a value",
+  "main": "src/vm.js",
+  "scripts": {
+    "test": "node tests/run_node.js",
+    "demo": "node demo/alone_and_together.js"
+  },
+  "keywords": [
+    "virtual-machine",
+    "philosophy",
+    "ubuntu",
+    "transcendental-coding",
+    "instruction-set"
+  ],
+  "author": "Jonas Landeck",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nebuni-transzendental-coding/ANANKE.git"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}
