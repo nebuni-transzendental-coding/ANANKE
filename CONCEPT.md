@@ -2,7 +2,7 @@
 
 **Eine virtuelle Maschine, deren Bedingungen der Möglichkeit philosophisch strukturiert sind.**
 
-Stand: 2026-08-04 · Status: Konzeption, kein Code
+Stand: 2026-08-09 · Status: frühe Konzeptvalidierung — der Kern-Claim läuft, 9/9 MUST-BLOCK-Fälle grün
 · Vorgänger: [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript)
 · Nachfolger: [KARENZ](https://github.com/nebuni-transzendental-coding/KARENZ)
 
@@ -165,7 +165,7 @@ Ehrlichkeit vorab, nach dem Vorbild von PhiloScripts hard claim boundary:
 | Ebene | Grammatik (was sagbar ist) | Substrat (was vollziehbar ist) |
 | Artefakt | Transpiler nach JavaScript | Eigener Bytecode + eigene VM |
 | Claim | Gegenthese ist unausdrückbar | Voraussetzung ist aufgehoben |
-| Status | ✅ abgeschlossen, 59/59 Sprachfälle + 9/9 Falsifizierer | Konzeption |
+| Status | ✅ abgeschlossen, 59/59 Sprachfälle + 9/9 Falsifizierer | frühe Konzeptvalidierung, 9/9 MUST-BLOCK-Fälle |
 
 PhiloScript bleibt unangetastet. ANANKE ist der Nachfolger, nicht die Fortsetzung.
 
