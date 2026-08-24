@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: "ANANKE: a substrate on which a value needs a second context"
+message: "If you refer to this work, please cite it using these metadata."
+type: software
+authors:
+  - family-names: Landeck
+    given-names: Jonas
+repository-code: "https://github.com/nebuni-transzendental-coding/ANANKE"
+abstract: >-
+  A research artifact asking whether a philosophical thesis can be enforced one
+  level below grammar, in the substrate itself. A bytecode virtual machine whose
+  instruction set offers no path by which a single execution context can turn a
+  potential into a value: sealing requires an attestation issued by a different
+  context, potentials cannot be computed with or displayed, and self-attestation
+  is refused. The evidence is a must-block suite rather than a feature, and the
+  argument for it is an exhaustion argument over the instruction set, not a
+  proof. Deliberately narrow: an in-memory bus stands in for a transport, and an
+  earlier version of the central claim is documented as refuted rather than
+  removed - it was 7/7 green while a peer === self configuration made it false.
+keywords:
+  - research-artifact
+  - virtual-machine
+  - philosophy
+  - instruction-set
+  - transcendental-coding
+license: MIT
+version: 0.0.1
+date-released: "2026-08-24"
