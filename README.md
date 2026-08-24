@@ -2,6 +2,8 @@
 
 **Eine virtuelle Maschine, auf der kein einzelner Ausführungskontext einen Wert konstituieren kann.**
 
+[![test](https://github.com/nebuni-transzendental-coding/ANANKE/actions/workflows/test.yml/badge.svg)](https://github.com/nebuni-transzendental-coding/ANANKE/actions/workflows/test.yml)
+
 ```
 $ node demo/alone_and_together.js
 
