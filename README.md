@@ -1,22 +1,39 @@
 # ANANKE
 
-**Eine virtuelle Maschine, auf der kein einzelner Ausführungskontext einen Wert konstituieren kann.**
+**Typ:** Forschungsartefakt · keine Anwendung
+**Status:** 9/9 MUST-BLOCK-Tests grün (`npm test`, 05.09.2026)
+**Läuft:** `node demo/alone_and_together.js` — keine Abhängigkeiten, Node.js ≥14
+**Nicht enthalten:** Gebrauchssprache, Alignment-Beitrag, Beweis (nur Erschöpfungsargument), TCP-Transport
+
+Präzise behaupten, was gilt, und nichts darüber hinaus — das ist die Regel hinter
+diesen vier Zeilen, nicht nur hinter dem Instruktionssatz.
 
 [![test](https://github.com/nebuni-transzendental-coding/ANANKE/actions/workflows/test.yml/badge.svg)](https://github.com/nebuni-transzendental-coding/ANANKE/actions/workflows/test.yml)
 
-```
-$ node demo/alone_and_together.js
+**Eine virtuelle Maschine, auf der kein einzelner Ausführungskontext einen Wert konstituieren kann.**
 
+Auszug aus der echten Programmausgabe (`node demo/alone_and_together.js`), gekürzt —
+Auslassungen sind mit `[ ... ]` markiert:
+
+```
+================================================================
   I. EIN KONTEXT, ALLEIN
+================================================================
+  [ ... ]
   Status      : BLOCKED
-  Steht bei   : ATTEST
+  Steht bei   : ATTEST (Zeile 3)
   Grund       : Kein Angebot eines Anderen vorhanden.
   Stack       : Potential(42)
   Ausgabe     : (nichts)
-
+  [ ... ]
+================================================================
   II. DASSELBE PROGRAMM, ZWEI KONTEXTE
-  [alice]  Status: HALTED   Stack: Value(42)   Ausgabe: 42
-  [bob]    Status: HALTED   Stack: Value(42)   Ausgabe: 42
+================================================================
+  [alice]
+    Status    : HALTED
+    Stack     : Value(42)
+    Ausgabe   : 42
+  [ ... ]
 ```
 
 Dasselbe Programm. Einmal blockiert es, einmal läuft es durch. Der Unterschied ist
@@ -139,6 +156,12 @@ Substrat, und es baut auf der oben dokumentierten Lehre auf: KARENZ zitiert ANAN
 `peer === self`-Bruch (7/7 grün, Hauptclaim trotzdem falsch) und führt daraufhin eine
 Negativkontrolle in die eigene Beweisführung ein — eine absichtlich verletzte Invariante,
 die der Prüfer sehen *muss*, damit die grüne Suite überhaupt etwas belegt.
+
+---
+
+## Lizenz
+
+MIT — siehe [LICENSE](LICENSE). Jonas Landeck, 2026.
 
 ---
 
