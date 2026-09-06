@@ -41,6 +41,39 @@ instruction — it is the Other.
 
 ---
 
+## Why this exists
+
+ANANKE is not a tool and solves no problem. It is one of three artifacts testing a
+single methodological question:
+
+> Can a philosophical premise **generate** a mechanism that an engineer would never
+> have built out of expediency — or does the name of the premise merely get pinned
+> afterwards onto a mechanism that was obvious anyway?
+
+The enemy is not reducibility — every computable system can be reduced to something
+— but **decoration**: a mechanism that would be identical without the premise.
+
+ANANKE asks the question one level below grammar, in the **substrate**: not what can
+be said, but what can be performed. Its predecessor PhiloScript made a counter-thesis
+unwritable; here the counter-thesis is writable and simply never happens, because the
+instruction set contains no path to it.
+
+The answer this repository gets is not flattering to itself, and the section *"The
+standing test — and why ANANKE does not pass it"* below says so: the reduction *"2-of-2
+co-signature on a deliberately restricted VM"* predicts the behaviour in full. What
+survives is weaker and checkable — that the constraint was **generative**. Nobody
+building a co-signature substrate for a purpose has the literal `42` co-signed.
+
+Three artifacts, one investigation, each at its own level:
+
+| | Where the premise sits |
+|---|---|
+| [**PhiloScript**](https://github.com/nebuni-transzendental-coding/PhiloScript) | in the **grammar** — what can be said. The methodological precursor. |
+| **ANANKE** (this repository) | in the **substrate** — what can be carried out. The substrate case study. |
+| [**KARENZ**](https://github.com/nebuni-transzendental-coding/KARENZ) | in the **substrate** — what becomes readable, and by what. |
+
+---
+
 ## The premise
 
 On ANANKE a literal is **not a value**. `42` is an *unattested Potential*. It becomes a
