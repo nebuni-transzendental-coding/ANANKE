@@ -74,12 +74,12 @@ console.log('  not through an additional instruction, but through the Other.');
 // --- III. What this shows --------------------------------------------
 
 console.log('\n' + line('='));
-console.log('  III. WHAT THIS SHOWS - AND WHAT IT DOES NOT');
+console.log('  III. WHAT THIS BACKS - AND WHAT IT DOES NOT');
 console.log(line('='));
-console.log('\n  Shown: the instruction set contains no path from Potential to');
+console.log('\n  Backed: the instruction set contains no path from Potential to');
 console.log('  Value within a single execution context. SEAL is the only');
 console.log('  transition; it requires a Bezeugung; a Bezeugung arises only');
 console.log('  through ATTEST; ATTEST reads only the incoming queue.');
-console.log('\n  NOT shown: that another human sits at the other end. One human');
+console.log('\n  NOT backed: that another human sits at the other end. One human');
 console.log('  can operate both contexts. We do not claim that either');
 console.log('  - see CONCEPT.md, "The hard claim boundary".\n');

@@ -62,7 +62,7 @@ necessarily ends in standstill". That is **false**: `PROPOSE 42; HALT` halts cle
 `Potential` on the stack. What is correct is:
 
 > A lone program that **sets out to constitute a value** blocks.
-> A lone program that does not runs through normally — it is only that no value ever comes about.
+> A lone program that does not — `PROPOSE 42; HALT`, say — runs through normally; it is only that no value ever comes about.
 
 **Reach of the argument.** It holds for the ISA. Until 2026-08-09 it did *not* hold for the
 **configuration** — see the correction under Decision D.

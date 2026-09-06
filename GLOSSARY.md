@@ -19,7 +19,7 @@ technical fact.
 
 | Term | Technical (binding) | Philosophical reading (never load-bearing) |
 |---------|-------------------------|-------------------------------------------|
-| **Substrate** | A computable system with a fixed transition and an observation interface. For ANANKE: instruction set, context state and bus together. The term may stand load-bearing. | "That on which everything else rests" — the reading that carries the project title. It carries no claim. |
+| **Substrate** | A computable system with a fixed transition and an observation interface. For ANANKE: instruction set, context state and bus together. The term may be used as load-bearing. | "That on which everything else rests" — the reading that carries the project title. It carries no claim. |
 | **Execution context** / **Context** | A `Context` instance: stack, program counter, incoming/outgoing queues, status. The only technical term for a participant. | — |
 | **Peer** | The name of exactly *one* other context to which offers go (`this.peer`). Strictly pairwise. | — |
 | **the Other** | **Not a technical term.** Colloquial for "the peer". | Carries the Ubuntu connotation. May stand in prose, never in an argument. |

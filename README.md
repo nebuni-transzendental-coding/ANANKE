@@ -36,7 +36,7 @@ omissions are marked with `[ ... ]`:
   [ ... ]
 ```
 
-The same program. Once it blocks, once it runs through. The difference is not an
+The same program. In one case it blocks, in the other it runs to completion. The difference is not an
 instruction — it is the Other.
 
 ---
@@ -60,9 +60,9 @@ instruction set contains no path to it.
 
 The answer this repository gets is not flattering to itself, and the section *"The
 standing test — and why ANANKE does not pass it"* below says so: the reduction *"2-of-2
-co-signature on a deliberately restricted VM"* predicts the behaviour in full. What
+co-signature on a deliberately restricted VM"* predicts the behavior in full. What
 survives is weaker and checkable — that the constraint was **generative**. Nobody
-building a co-signature substrate for a purpose has the literal `42` co-signed.
+building a co-signature substrate out of expediency would have the literal `42` co-signed.
 
 Three artifacts, one investigation, each at its own level:
 
@@ -166,7 +166,7 @@ this README claimed the opposite ("ontological, not coordinative") — that was 
 without operational backing and has been struck.
 
 What is claimed instead is weaker and checkable: **the constraint was generative.**
-Nobody who builds a co-signature substrate out of expediency has the literal `42`
+Nobody who builds a co-signature substrate out of expediency would have the literal `42`
 co-signed. The retelling describes the result correctly — it would never have produced it.
 
 Whether generativity should replace the retelling test as the criterion is an **open,
