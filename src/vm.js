@@ -1,23 +1,24 @@
-// ANANKE - Die Maschine.
+// ANANKE - The machine.
 //
-// Ein Ausfuehrungskontext (Context) ist eine Stack-Maschine. Der tragende Punkt
-// (DESIGN.md, "Der strukturelle Beweis"):
+// An execution context (Context) is a stack machine. The load-bearing point
+// (DESIGN.md, "The exhaustion argument over the ISA"):
 //
-//   Es gibt genau EINE Instruktion, die ein Potential in einen Wert ueberfuehrt: SEAL.
-//   SEAL verlangt eine Bezeugung. Bezeugungen entstehen ausschliesslich durch ATTEST.
-//   ATTEST operiert ausschliesslich auf der EINGANGS-Warteschlange (Angebote des Peers),
-//   nie auf dem eigenen Stack (Entscheidung D). Ein Kontext ohne Anderen hat keine
-//   eingehenden Angebote -> keine Bezeugung -> SEAL blockiert unbegrenzt.
+//   There is exactly ONE instruction that turns a Potential into a value: SEAL.
+//   SEAL requires a Bezeugung (witnessing, the prose register for attestation).
+//   A Bezeugung arises exclusively through ATTEST. ATTEST operates exclusively on
+//   the INCOMING queue (offers from the peer), never on its own stack (Decision D).
+//   A context without an Other has no incoming offers -> no Bezeugung -> SEAL
+//   blocks indefinitely.
 //
-// Entscheidung B (DESIGN.md): der einsame Kontext BLOCKIERT, er scheitert nicht.
-// Ein Fehler hiesse "du hast etwas falsch gemacht". Blockieren heisst "die Bedingung
-// ist nicht eingetreten" - der ontologische, nicht der prozedurale Ton.
+// Decision B (DESIGN.md): the lone context BLOCKS, it does not fail.
+// An error would say "you did something wrong". Blocking says "the condition
+// has not come about" - the ontological, not the procedural tone.
 
 let V;
 if (typeof module !== 'undefined' && module.exports) {
     V = require('./values.js');
 } else {
-    // Browser: values.js wurde vorher als <script> geladen (globale Funktionen)
+    // Browser: values.js was loaded beforehand as a <script> (global functions)
     V = {
         Potential: Potential, Value: Value,
         isPotential: isPotential, isValue: isValue
@@ -35,17 +36,17 @@ class Context {
     constructor(program, opts) {
         opts = opts || {};
         this.name = opts.name || 'ctx';
-        this.peer = opts.peer || null;   // null = es gibt keinen Anderen
+        this.peer = opts.peer || null;   // null = there is no Other
         this.bus = opts.bus || null;
 
-        // SELF_PEER - der Konfigurations-Angriff, der die tragende Bedingung aushebelte.
-        // Ohne diesen Guard war der Postausgang der eigene Posteingang: ein einzelner
-        // Kontext mit peer === name durchlief OFFER -> ATTEST -> SEAL und konstituierte
-        // einen Wert voellig allein. Der ISA war dabei unveraendert korrekt - die Luecke
-        // sass in der Konfiguration. Entscheidung D gilt erst mit diesem Guard.
+        // SELF_PEER - the configuration attack that defeated the load-bearing
+        // condition. Without this guard the outbox was the inbox: a single context
+        // with peer === name ran OFFER -> ATTEST -> SEAL and constituted a value
+        // entirely alone. The ISA was unchanged and correct throughout - the gap
+        // sat in the configuration. Decision D holds only with this guard.
         if (this.peer !== null && this.peer === this.name) {
-            throw new Error('SELF_PEER: Ein Kontext kann nicht sein eigener Peer sein. ' +
-                'Selbstbezeugung wuerde die tragende Bedingung der Maschine aufheben.');
+            throw new Error('SELF_PEER: A context cannot be its own peer. ' +
+                'Self-attestation would defeat the load-bearing condition of the machine.');
         }
 
         this.program = program;
@@ -57,27 +58,27 @@ class Context {
         this.blockedOn = null;    // { op, line, why }
         this.output = [];
 
-        this.incomingOffers = [];      // Angebote des Peers, die auf ATTEST warten
-        this.attestations = new Set(); // offerIds, die der Peer bezeugt hat
+        this.incomingOffers = [];      // offers from the peer, waiting for ATTEST
+        this.attestations = new Set(); // offerIds the peer has attested
         this.offerSeq = 0;
         this.stepCount = 0;
     }
 
-    // Eingegangene Nachrichten einsortieren. Bezeugungen sind Zustand, Angebote
-    // sind Arbeit, die auf ATTEST wartet.
+    // Sort incoming messages. A Bezeugung is state, an offer is work that
+    // waits for ATTEST.
     drain() {
         if (!this.bus) return;
         let msg;
         while ((msg = this.bus.poll(this.name)) !== null) {
-            // Eigene Nachrichten bezeugen nichts - ein Zeugnis ueber sich selbst ist keines.
+            // Own messages attest nothing - testimony about oneself is not testimony.
             if (msg.from === this.name) continue;
 
             if (msg.type === 'offer') {
                 this.incomingOffers.push(msg);
             } else if (msg.type === 'attestation') {
-                // Bezeugungen sind an die Identitaet des Peers gebunden. Eine Attestierung
-                // von irgendwoher (erfundener Absender, fremder Kontext) ist kein Zeugnis
-                // des Anderen und wird verworfen.
+                // A Bezeugung is bound to the identity of the peer. An attestation
+                // from just anywhere (invented sender, foreign context) is no
+                // testimony of the Other and is discarded.
                 if (msg.from === this.peer) this.attestations.add(msg.offerId);
             }
         }
@@ -90,7 +91,7 @@ class Context {
         this.stepCount++;
 
         const ins = this.program[this.pc];
-        if (!ins) return this.halt();          // Programmende = HALT
+        if (!ins) return this.halt();          // end of program = HALT
 
         switch (ins.op) {
             case 'PROPOSE': return this.opPropose(ins);
@@ -101,25 +102,25 @@ class Context {
             case 'SHOW':    return this.opShow(ins);
             case 'HALT':    return this.halt();
             default:
-                return this.fail('UNKNOWN_OP', 'Unbekannte Instruktion "' + ins.op + '".', ins);
+                return this.fail('UNKNOWN_OP', 'Unknown instruction "' + ins.op + '".', ins);
         }
     }
 
-    // --- Instruktionen ---------------------------------------------------
+    // --- Instructions ----------------------------------------------------
 
-    // Ein Literal erzeugt IMMER ein Potential. Es gibt keine Instruktion,
-    // die aus einem Literal direkt einen Wert macht.
+    // A literal ALWAYS produces a Potential. There is no instruction that
+    // turns a literal directly into a value.
     opPropose(ins) {
         this.stack.push(V.Potential(ins.arg));
         return this.advance();
     }
 
-    // Das oberste Potential dem Peer zur Bezeugung bereitstellen.
+    // Make the topmost Potential available to the peer for Bezeugung.
     opOffer(ins) {
         const top = this.top();
-        if (top === undefined) return this.fail('STACK_UNDERFLOW', 'OFFER auf leerem Stack.', ins);
+        if (top === undefined) return this.fail('STACK_UNDERFLOW', 'OFFER on an empty stack.', ins);
         if (!V.isPotential(top)) {
-            return this.fail('NOT_A_POTENTIAL', 'OFFER verlangt ein Potential; Werte sind bereits bezeugt.', ins);
+            return this.fail('NOT_A_POTENTIAL', 'OFFER requires a Potential; values are already attested.', ins);
         }
 
         let offerId = top.offerId;
@@ -128,7 +129,7 @@ class Context {
             this.stack[this.stack.length - 1] = V.Potential(top.n, offerId);
         }
 
-        // Ohne Peer geht die Nachricht ins Leere - kein Fehler, schlicht kein Ereignis.
+        // Without a peer the message goes nowhere - not an error, simply no event.
         if (this.bus && this.peer) {
             this.bus.send(this.peer, {
                 type: 'offer', from: this.name, offerId: offerId, n: top.n
@@ -137,11 +138,11 @@ class Context {
         return this.advance();
     }
 
-    // Ein Angebot des ANDEREN bezeugen. Operiert nie auf dem eigenen Stack
-    // (Entscheidung D) - deshalb ist Selbstbezeugung nicht ausdrueckbar.
+    // Attest an offer from the OTHER. Never operates on its own stack
+    // (Decision D) - which is why self-attestation is not expressible.
     opAttest(ins) {
         if (this.incomingOffers.length === 0) {
-            return this.block(ins, 'Kein Angebot eines Anderen vorhanden.');
+            return this.block(ins, 'No offer from an Other present.');
         }
         const offer = this.incomingOffers.shift();
         if (this.bus) {
@@ -152,29 +153,29 @@ class Context {
         return this.advance();
     }
 
-    // Der EINZIGE Uebergang Potential -> Value. Verlangt eine fremde Bezeugung.
+    // The ONLY transition Potential -> Value. Requires a Bezeugung from another.
     opSeal(ins) {
         const top = this.top();
-        if (top === undefined) return this.fail('STACK_UNDERFLOW', 'SEAL auf leerem Stack.', ins);
+        if (top === undefined) return this.fail('STACK_UNDERFLOW', 'SEAL on an empty stack.', ins);
         if (!V.isPotential(top)) {
-            return this.fail('NOT_A_POTENTIAL', 'SEAL verlangt ein Potential.', ins);
+            return this.fail('NOT_A_POTENTIAL', 'SEAL requires a Potential.', ins);
         }
         if (!top.offerId || !this.attestations.has(top.offerId)) {
-            return this.block(ins, 'Keine fremde Bezeugung fuer dieses Potential.');
+            return this.block(ins, 'No Bezeugung from another context for this Potential.');
         }
         this.stack[this.stack.length - 1] = V.Value(top.n);
         return this.advance();
     }
 
-    // Entscheidung A: Bezeugtes entsteht aus Bezeugtem - abgeleitete Werte
-    // erben Bezeugtheit, brauchen also keine erneute Bezeugung.
+    // Decision A: the attested arises from the attested - derived values
+    // inherit attestedness and therefore need no fresh Bezeugung.
     opAdd(ins) {
-        if (this.stack.length < 2) return this.fail('STACK_UNDERFLOW', 'ADD verlangt zwei Elemente.', ins);
+        if (this.stack.length < 2) return this.fail('STACK_UNDERFLOW', 'ADD requires two elements.', ins);
         const b = this.stack.pop();
         const a = this.stack.pop();
         if (!V.isValue(a) || !V.isValue(b)) {
             return this.fail('NOT_A_VALUE',
-                'ADD verlangt zwei bezeugte Werte. Mit einem Potential laesst sich nicht rechnen.', ins);
+                'ADD requires two attested values. There is no computing with a Potential.', ins);
         }
         this.stack.push(V.Value(a.n + b.n));
         return this.advance();
@@ -182,16 +183,16 @@ class Context {
 
     opShow(ins) {
         const top = this.top();
-        if (top === undefined) return this.fail('STACK_UNDERFLOW', 'SHOW auf leerem Stack.', ins);
+        if (top === undefined) return this.fail('STACK_UNDERFLOW', 'SHOW on an empty stack.', ins);
         if (!V.isValue(top)) {
             return this.fail('NOT_A_VALUE',
-                'SHOW verlangt einen bezeugten Wert. Ein Potential ist nichts, das gezeigt werden koennte.', ins);
+                'SHOW requires an attested value. A Potential is not something that could be shown.', ins);
         }
         this.output.push(String(top.n));
         return this.advance();
     }
 
-    // --- Zustandsuebergaenge ---------------------------------------------
+    // --- State transitions -----------------------------------------------
 
     top() {
         return this.stack[this.stack.length - 1];
@@ -204,7 +205,7 @@ class Context {
         return this.status;
     }
 
-    // Blockieren heisst: pc bleibt stehen. Der naechste step() versucht es erneut.
+    // Blocking means: the pc stays where it is. The next step() tries again.
     block(ins, why) {
         this.status = STATUS.BLOCKED;
         this.blockedOn = { op: ins.op, line: ins.line, why: why };
@@ -224,10 +225,10 @@ class Context {
     }
 }
 
-// Treiber: laesst mehrere Kontexte abwechselnd Schritte tun.
-// Bricht ab, wenn alle fertig sind ODER wenn niemand mehr vorankommen kann
-// (alle blockiert, nichts mehr unterwegs) - das ist der Stillstand, den der
-// einsame Kontext strukturell erreicht.
+// Driver: lets several contexts take steps in turn.
+// Stops when all are done OR when nobody can make progress any more
+// (all blocked, nothing in flight) - that is the standstill the lone
+// context reaches structurally.
 function run(contexts, maxRounds) {
     maxRounds = maxRounds || 500;
     let rounds = 0;
@@ -248,7 +249,7 @@ function run(contexts, maxRounds) {
             return !!box && box.length > 0;
         });
 
-        if (noneCanProceed && !messagesInFlight) break;   // Stillstand
+        if (noneCanProceed && !messagesInFlight) break;   // standstill
     }
 
     return {

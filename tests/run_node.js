@@ -1,5 +1,5 @@
-// ANANKE - Headless-Runner fuer die MUST-BLOCK-Suite.
-//   npm test   ->   node tests/run_node.js   (Exit-Code 1 bei Fehlschlag)
+// ANANKE - Headless runner for the MUST-BLOCK suite.
+//   npm test   ->   node tests/run_node.js   (exit code 1 on failure)
 
 const { assemble } = require('../src/assembler.js');
 const { Bus } = require('../src/bus.js');
@@ -39,53 +39,53 @@ function runPair(c) {
 
 function checkOne(ctx, exp, label) {
     if (ctx.status !== exp.status) {
-        return label + ': status "' + ctx.status + '", erwartet "' + exp.status + '"';
+        return label + ': status "' + ctx.status + '", expected "' + exp.status + '"';
     }
     if (exp.blockedOp) {
-        const got = ctx.blockedOn ? ctx.blockedOn.op : '(nicht blockiert)';
+        const got = ctx.blockedOn ? ctx.blockedOn.op : '(not blocked)';
         if (got !== exp.blockedOp) {
-            return label + ': blockiert bei "' + got + '", erwartet "' + exp.blockedOp + '"';
+            return label + ': blocked at "' + got + '", expected "' + exp.blockedOp + '"';
         }
     }
     if (exp.errorCode) {
-        const got = ctx.error ? ctx.error.code : '(kein Fehler)';
+        const got = ctx.error ? ctx.error.code : '(no error)';
         if (got !== exp.errorCode) {
-            return label + ': Code "' + got + '", erwartet "' + exp.errorCode + '"';
+            return label + ': code "' + got + '", expected "' + exp.errorCode + '"';
         }
     }
     if (exp.output) {
         const got = JSON.stringify(ctx.output);
         const want = JSON.stringify(exp.output);
         if (got !== want) {
-            return label + ': Ausgabe ' + got + ', erwartet ' + want;
+            return label + ': output ' + got + ', expected ' + want;
         }
     }
     return null;
 }
 
-console.log('=== ANANKE - MUST-BLOCK-Suite ===\n');
+console.log('=== ANANKE - MUST-BLOCK suite ===\n');
 
-// Konfigurations-Angriff: ein Kontext, der sich selbst als Peer angibt.
-// Erwartet wird eine Verweigerung schon bei der Konstruktion.
+// Configuration attack: a context that names itself as its peer.
+// A refusal is expected already at construction time.
 function runSelfPeer(c) {
     const bus = new Bus();
-    bus.connect('narziss');
+    bus.connect('narcissus');
     try {
-        new Context(assemble(c.source), { name: 'narziss', peer: 'narziss', bus: bus });
-        return null;                       // keine Verweigerung = Fehlschlag
+        new Context(assemble(c.source), { name: 'narcissus', peer: 'narcissus', bus: bus });
+        return null;                       // no refusal = failure
     } catch (e) {
         return e.message;
     }
 }
 
-// Konfigurations-Angriff: eine Attestierung von einem Absender, der nie verbunden war.
+// Configuration attack: an attestation from a sender that was never connected.
 function runForgedAttestation(c) {
     const bus = new Bus();
-    bus.connect('opfer');
-    const ctx = new Context(assemble(c.source), { name: 'opfer', peer: 'ehrlicher_peer', bus: bus });
+    bus.connect('victim');
+    const ctx = new Context(assemble(c.source), { name: 'victim', peer: 'honest_peer', bus: bus });
     ctx.step();                            // PROPOSE
-    ctx.step();                            // OFFER  -> offerId opfer#0
-    bus.send('opfer', { type: 'attestation', from: 'ERFUNDEN', offerId: 'opfer#0' });
+    ctx.step();                            // OFFER  -> offerId victim#0
+    bus.send('victim', { type: 'attestation', from: 'INVENTED', offerId: 'victim#0' });
     run([ctx]);
     return ctx;
 }
@@ -96,11 +96,11 @@ for (const c of MUST_BLOCK_CASES) {
             const msg = runSelfPeer(c);
             const ok = msg !== null && msg.indexOf(c.expect.constructionError) !== -1;
             report(ok, c.name, ok ? '' :
-                'erwartet Konstruktions-Verweigerung "' + c.expect.constructionError +
-                '", bekam: ' + (msg === null ? '(kein Fehler - Kontext wurde akzeptiert)' : msg));
+                'expected a construction refusal "' + c.expect.constructionError +
+                '", got: ' + (msg === null ? '(no error - the context was accepted)' : msg));
         } else if (c.forgedAttestation) {
             const ctx = runForgedAttestation(c);
-            const problem = checkOne(ctx, c.expect, 'opfer');
+            const problem = checkOne(ctx, c.expect, 'victim');
             report(problem === null, c.name, problem || '');
         } else if (c.solo) {
             const ctx = runSolo(c);
@@ -113,14 +113,14 @@ for (const c of MUST_BLOCK_CASES) {
             const problem = pa || pb;
             report(problem === null, c.name, problem || '');
         } else {
-            report(false, c.name, 'Fall hat weder solo noch pair.');
+            report(false, c.name, 'Case has neither solo nor pair.');
         }
     } catch (e) {
-        report(false, c.name, 'Ausnahme: ' + e.message);
+        report(false, c.name, 'Exception: ' + e.message);
     }
 }
 
-console.log('\n=== Zusammenfassung ===');
+console.log('\n=== Summary ===');
 console.log(passed + ' passed, ' + failed + ' failed, ' + (passed + failed) + ' total');
 
 process.exit(failed === 0 ? 0 : 1);

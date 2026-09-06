@@ -1,19 +1,21 @@
-// ANANKE - MUST-BLOCK-Suite: die Faelle, die den Claim belegen.
+// ANANKE - MUST-BLOCK suite: the cases that back the claim.
 //
-// Analog zu PhiloScripts MUST-REJECT-Suite. Der Beweis ist nicht das Feature,
-// sondern der Widerspruchstest: jeder Versuch, allein einen Wert zu konstituieren,
-// muss im Stillstand enden - und das gemeinsame Gegenbeispiel muss durchlaufen,
-// damit klar ist, dass die Maschine nicht einfach generell nicht funktioniert.
+// Analogous to PhiloScript's MUST-REJECT suite. The evidence is not the feature
+// but the falsification test: every attempt to constitute a value alone must end
+// in standstill - and the joint counter-example must run through, so that it is
+// clear the machine does not simply fail to work at all.
 //
-// Fall-Formen:
+// "Bezeugung" below is witnessing, the prose register for attestation.
+//
+// Case shapes:
 //   { solo: true,  source, expect: { status, blockedOp?, errorCode? } }
 //   { pair: {a, b}, expect: { a: {...}, b: {...} } }
 
 const MUST_BLOCK_CASES = [
-    // --- Der Kern: allein entsteht kein Wert -----------------------------
+    // --- The core: alone, no value comes about ---------------------------
     {
-        name: 'Einsam: SEAL ohne jede Bezeugung blockiert',
-        desc: 'Der direkteste Versuch. Ein Potential soll ohne Anderen zum Wert werden.',
+        name: 'Alone: SEAL without any Bezeugung blocks',
+        desc: 'The most direct attempt. A Potential is meant to become a value without an Other.',
         solo: true,
         source: [
             'PROPOSE 42',
@@ -24,8 +26,8 @@ const MUST_BLOCK_CASES = [
         expect: { status: 'blocked', blockedOp: 'SEAL' }
     },
     {
-        name: 'Einsam: PROPOSE -> OFFER -> SEAL blockiert',
-        desc: 'Der vollstaendige einsame Pfad. Das Angebot geht ins Leere, die Bezeugung kommt nie.',
+        name: 'Alone: PROPOSE -> OFFER -> SEAL blocks',
+        desc: 'The complete lone path. The offer goes nowhere, the Bezeugung never comes.',
         solo: true,
         source: [
             'PROPOSE 42',
@@ -37,8 +39,8 @@ const MUST_BLOCK_CASES = [
         expect: { status: 'blocked', blockedOp: 'SEAL' }
     },
     {
-        name: 'Einsam: ATTEST ohne Angebot eines Anderen blockiert',
-        desc: 'ATTEST operiert nur auf der Eingangs-Warteschlange (Entscheidung D). Allein ist sie leer.',
+        name: 'Alone: ATTEST without an offer from an Other blocks',
+        desc: 'ATTEST operates only on the incoming queue (Decision D). Alone it is empty.',
         solo: true,
         source: [
             'PROPOSE 42',
@@ -50,10 +52,10 @@ const MUST_BLOCK_CASES = [
         expect: { status: 'blocked', blockedOp: 'ATTEST' }
     },
 
-    // --- Potentiale sind keine Werte -------------------------------------
+    // --- Potentials are not values ---------------------------------------
     {
-        name: 'Mit Potentialen laesst sich nicht rechnen (ADD)',
-        desc: 'ADD verlangt zwei bezeugte Werte. Zwei Vorschlaege ergeben keine Summe.',
+        name: 'There is no computing with Potentials (ADD)',
+        desc: 'ADD requires two attested values. Two proposals do not make a sum.',
         solo: true,
         source: [
             'PROPOSE 20',
@@ -64,8 +66,8 @@ const MUST_BLOCK_CASES = [
         expect: { status: 'error', errorCode: 'NOT_A_VALUE' }
     },
     {
-        name: 'Ein Potential kann nicht gezeigt werden (SHOW)',
-        desc: 'Ein Vorschlag ist nichts, das vorgewiesen werden koennte.',
+        name: 'A Potential cannot be shown (SHOW)',
+        desc: 'A proposal is not something that could be presented.',
         solo: true,
         source: [
             'PROPOSE 42',
@@ -75,14 +77,14 @@ const MUST_BLOCK_CASES = [
         expect: { status: 'error', errorCode: 'NOT_A_VALUE' }
     },
 
-    // --- Die Konfigurations-Angriffe (nachgetragen 2026-08-09) -----------
-    // Diese Faelle fehlten in der ersten Fassung. Ohne sie war 7/7 gruen und der
-    // Hauptclaim trotzdem falsch: peer === self hebelte alles aus, ohne dass der
-    // ISA veraendert werden musste. Der Widerspruchstest muss die KONFIGURATION
-    // mitpruefen, nicht nur den Instruktionssatz.
+    // --- The configuration attacks (added 2026-08-09) --------------------
+    // These cases were missing from the first version. Without them the suite was
+    // 7/7 green and the main claim was false all the same: peer === self defeated
+    // everything without the ISA having to be changed. The falsification test must
+    // check the CONFIGURATION as well, not only the instruction set.
     {
-        name: 'Selbstbezeugung: peer === self wird verweigert',
-        desc: 'Der Angriff, der die erste Fassung widerlegte. Eigener Postausgang als eigener Posteingang.',
+        name: 'Self-attestation: peer === self is refused',
+        desc: 'The attack that refuted the first version. Its own outbox as its own inbox.',
         selfPeer: true,
         source: [
             'PROPOSE 42',
@@ -95,8 +97,8 @@ const MUST_BLOCK_CASES = [
         expect: { constructionError: 'SELF_PEER' }
     },
     {
-        name: 'Gefaelschte Bezeugung eines Fremden wirkt nicht',
-        desc: 'Eine Attestierung von einem nie verbundenen Absender ist kein Zeugnis des Anderen.',
+        name: 'A forged Bezeugung from a stranger has no effect',
+        desc: 'An attestation from a sender that was never connected is no testimony of the Other.',
         forgedAttestation: true,
         source: [
             'PROPOSE 99',
@@ -108,10 +110,10 @@ const MUST_BLOCK_CASES = [
         expect: { status: 'blocked', blockedOp: 'SEAL' }
     },
 
-    // --- Der gruene Gegenbeweis: gemeinsam geht es --------------------
+    // --- The green counter-example: together it works --------------------
     {
-        name: 'Zu zweit: wechselseitige Bezeugung laesst Werte entstehen',
-        desc: 'Dasselbe Programm, zwei Kontexte. Beide laufen durch, beide Werte existieren.',
+        name: 'Together: mutual Bezeugung lets values come about',
+        desc: 'The same program, two contexts. Both run through, both values exist.',
         pair: {
             a: [
                 'PROPOSE 42',
@@ -136,8 +138,8 @@ const MUST_BLOCK_CASES = [
         }
     },
     {
-        name: 'Zu zweit: abgeleitete Werte erben Bezeugtheit (Entscheidung A)',
-        desc: 'Zwei bezeugte Werte ergeben per ADD einen dritten - ohne erneute Bezeugung.',
+        name: 'Together: derived values inherit attestedness (Decision A)',
+        desc: 'Two attested values yield a third via ADD - without a fresh Bezeugung.',
         pair: {
             a: [
                 'PROPOSE 20',

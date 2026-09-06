@@ -1,175 +1,176 @@
-# ANANKE — Transzendentales Substrat
+# ANANKE — Transcendental Substrate
 
-**Eine virtuelle Maschine, deren Bedingungen der Möglichkeit philosophisch strukturiert sind.**
+**A virtual machine whose conditions of possibility are philosophically structured.**
 
-Stand: 2026-08-09 · Status: frühe Konzeptvalidierung — der Kern-Claim läuft, 9/9 MUST-BLOCK-Fälle grün
-· Vorgänger: [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript)
-· Nachfolger: [KARENZ](https://github.com/nebuni-transzendental-coding/KARENZ)
-
----
-
-## Nordstern
-
-PhiloScript hat gezeigt, dass eine philosophische Gegenthese **grammatikalisch**
-unausdrückbar gemacht werden kann. Belegt ist das an zwei Instanzen: 59/59 Sprachfälle,
-dazu 9/9 Falsifizierer gegen die Einbettung der Teilsprachen in ihren Wirt. Das Projekt
-ist abgeschlossen.
-
-ANANKE geht eine Ebene tiefer. Nicht: *was kann man in dieser Sprache sagen?*
-Sondern: **was muss wahr sein, damit Berechnung überhaupt möglich ist?**
-
-Das ist "transzendental" im wörtlichen, Kantischen Sinn — nicht "jenseits", sondern
-*die Bedingungen der Möglichkeit*. Bei PhiloScript saß die Philosophie in der Grammatik.
-Hier soll sie im **Substrat** sitzen: in dem, was die Maschine überhaupt tun kann,
-bevor irgendein Programm geschrieben ist.
+As of: 2026-08-09 · Status: early concept validation — the core claim runs, 9/9 MUST-BLOCK cases green
+· Predecessor: [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript)
+· Successor: [KARENZ](https://github.com/nebuni-transzendental-coding/KARENZ)
 
 ---
 
-## Die fünf unsichtbaren Voraussetzungen
+## North star
 
-Gängige VMs — JVM, CPython, V8, WASM — setzen diese fünf Dinge voraus. Nicht als Feature,
-sondern als unhinterfragte Bedingung:
+PhiloScript showed that a philosophical counter-thesis can be made **grammatically**
+inexpressible. That is backed by two instances: 59/59 language cases, plus 9/9
+falsifiers against the embedding of the sub-languages in their host. The project
+is closed.
 
-| # | Voraussetzung | Was sie bedeutet |
+ANANKE goes one level deeper. Not: *what can be said in this language?*
+But: **what must be true for computation to be possible at all?**
+
+That is "transcendental" in the literal, Kantian sense — not "beyond", but
+*the conditions of possibility*. In PhiloScript the philosophy sat in the grammar.
+Here it is to sit in the **substrate**: in what the machine can do at all,
+before any program is written.
+
+---
+
+## The five invisible presuppositions
+
+Common VMs — JVM, CPython, V8, WASM — presuppose these five things. Not as a feature
+but as an unquestioned condition:
+
+| # | Presupposition | What it means |
 |---|---------------|------------------|
-| 1 | **Identität besteht fort** | Eine Speicheradresse bedeutet über die Zeit dasselbe. |
-| 2 | **Ausführung ist erzwingbar** | Du rufst auf, es läuft. Jetzt. Forcieren ist der Default. |
-| 3 | **Berechnung ist allein möglich** | Ein Prozess kann für sich rechnen, ohne jeden Anderen. |
-| 4 | **Zustand ist einsehbar** | Jeder Wert kann gelesen werden. |
-| 5 | **Zeit ist gleichförmig** | Jeder Schritt ist dieselbe Art von Schritt. |
+| 1 | **Identity persists** | A memory address means the same thing over time. |
+| 2 | **Execution is enforceable** | You call, it runs. Now. Forcing is the default. |
+| 3 | **Computation is possible alone** | A process can compute for itself, without any Other. |
+| 4 | **State is inspectable** | Every value can be read. |
+| 5 | **Time is uniform** | Every step is the same kind of step. |
 
-Diese Annahmen sind metaphysische Setzungen. Sie sind unsichtbar, weil sie die
-Bedingungen sind und nicht der Inhalt. **Eine davon strukturell zu verletzen — nicht
-zu umgehen, sondern im Instruktionssatz unmöglich zu machen — ist das Projekt.**
+These assumptions are metaphysical posits. They are invisible because they are the
+conditions and not the content. **To violate one of them structurally — not to work
+around it, but to make it impossible in the instruction set — is the project.**
 
-> **Einschränkung (2026-08-09).** „Jede VM, die je gebaut wurde" stand hier ursprünglich und
-> war zu stark. Gegenbeispiele existieren: #4 (Zustand einsehbar) gilt eingeschränkt für
-> Capability-Systeme und Information-Flow-Sprachen; #5 (gleichförmige Zeit) passt schlecht
-> auf BEAM-Reduktionen oder Timed Automata. Die fünf sind **verbreitete**, nicht universelle
-> Voraussetzungen. Das schwächt die Rahmung — „wir negieren eine von fünf Universalien" wäre
-> ein Overclaim — nicht aber die Arbeit an #3 selbst.
-
----
-
-## Der stehende Test — und ANANKEs Scheitern daran
-
-**Der Test:**
-
-> Kann ein Informatiker das Gebaute ansehen und sagen *"ah, das ist im Grunde ein X"* —
-> und dabei geht nichts verloren? Dann ist die Philosophie Dekoration.
-
-> 📌 **Herkunft, korrigiert (2026-08-09).** Frühere Fassungen schrieben diesen Test
-> „PhiloScripts METHOD.md" zu. **Falsch** — er steht dort nicht. Er wurde während ANANKEs
-> Entwurf formuliert. Die Zuschreibung verlieh ihm eine Autorität, die er nicht hatte:
-> er war nie an zwei Instanzen erprobt, sondern von Anfang an ein ungetesteter Neuentwurf.
-> Das erklärt rückblickend, warum er zu scharf geriet.
-
-### Das Urteil über ANANKE: ❌ nicht bestanden
-
-Die erste Fassung dieses Dokuments behauptete, ANANKE bestehe den Test, weil die
-Reduktionen auf Multi-Party-Computation und Two-Phase-Commit nicht greifen. Das war
-**zu bequem geprüft** — es wurden nur die Reduktionen widerlegt, die ohnehin nicht passen.
-
-Die Reduktion, die passt, lautet: **„2-of-2-Kosignatur auf einer absichtlich beschränkten
-VM."** Sie sagt das Verhalten vollständig vorher — jeder Wert braucht zwei Unterschriften.
-Nichts geht verloren. Nach dem Test wie formuliert ist ANANKE damit **Dekoration**.
-
-Der naheliegende Rettungsversuch scheitert ebenfalls: Ließe man den Zeugen den Wert
-*inhaltlich mitbestimmen*, wäre das Ergebnis `f(vorschlag, beitrag)` — eine zweistellige
-Funktion, also eine *bekanntere* Kategorie als die, der man entkommen wollte. Bei Skalaren
-gibt es keinen semantischen Rest: `Value(42)`, um `+5` mitbestimmt, ist `Value(47)`.
-
-### Der Einwand gegen den Test selbst (offen, umstritten)
-
-Der Test hat ein Problem, das größer ist als ANANKE: **er klassifiziert zu viel als
-Dekoration.** Lineare Logik → „Ressourcen-Buchhaltung". Ownership-Typen → „affine Typen
-plus Regioneninferenz". λ-Kalkül → „Substitution". Alle reduzierbar, keines dekorativ.
-
-Der Grund ist Church-Turing: jedes berechenbare System *ist* Funktionen und Flags.
-Reduzierbarkeit ist damit universell — und was universell gilt, unterscheidet nichts.
-Der Test verwechselt **Reduzierbarkeit** mit **Dekoration**.
-
-**Vorgeschlagener Ersatz — Generativität statt Irreduzibilität:**
-
-> Hätte die nicht-philosophische Rahmung dieses Artefakt hervorgebracht?
-
-Für ANANKE lautete die Antwort: nein. Niemand, der ein Kosignatur-Substrat aus
-Zweckmäßigkeit baut, lässt **das Literal `42` kosignieren**. Das ist ingenieurmäßig pervers
-und folgt nur aus der Prämisse. Die Umerzählung beschreibt das Ergebnis korrekt — sie hätte
-es nie erzeugt.
-
-> ⚠️ **Offene Entscheidung, nicht erledigt.** Ob dieser Ersatz trägt, ist strittig. Das
-> Gegenargument: Generativität ist schwerer zu falsifizieren als Umerzählbarkeit und
-> läuft Gefahr, zur Selbstbescheinigung zu werden. Der Wechsel würde außerdem auf
-> PhiloScripts METHOD.md zurückwirken, wo derselbe Test die Beweisführung trägt —
-> ein abgeschlossenes Projekt. **Bis das entschieden ist, gilt hier:** ANANKE besteht den
-> geerbten Test nicht, und das steht hier statt einer Beschönigung.
+> **Restriction (2026-08-09).** "Every VM ever built" stood here originally and
+> was too strong. Counter-examples exist: #4 (state inspectable) holds only in a
+> restricted sense for capability systems and information-flow languages; #5 (uniform
+> time) fits BEAM reductions or timed automata poorly. The five are **common**, not
+> universal, presuppositions. That weakens the framing — "we negate one of five
+> universals" would be an overclaim — but not the work on #3 itself.
 
 ---
 
-## Die Entscheidung ✅ (2026-08-04)
+## The standing test — and ANANKE's failure at it
 
-**Kandidat B — Voraussetzung #3: „Berechnung ist allein möglich" wird aufgehoben.**
+**The test:**
 
-Auf ANANKE kann ein einzelner Kontext keinen Wert konstituieren. Nicht manche Werte —
-**kein einziger**. Damit ist es eine Bedingung der Möglichkeit und kein Feature.
+> Can a computer scientist look at what was built and say *"ah, that is basically an X"* —
+> and nothing is lost in the saying? Then the philosophy is decoration.
 
-Verworfen: Kandidat A (#2, Wu Wei) — „Reife" kollabiert zu Dataflow-Programmierung
-(existiert seit 1974), solange sie nichts anderes heißt als „Abhängigkeiten erfüllt";
-das ist konzeptionell ungelöst. Kandidat C (#1, Anatta) — Risiko, bloßer
-Speichermodell-Trick zu werden.
+> 📌 **Provenance, corrected (2026-08-09).** Earlier versions attributed this test
+> to "PhiloScript's METHOD.md". **Wrong** — it does not appear there. It was formulated
+> during ANANKE's design. The attribution lent it an authority it did not have:
+> it had never been tried on two instances but was an untested new formulation from the
+> start. In hindsight that explains why it came out too sharp.
 
-### Die tragende Konstruktion: ein Literal ist kein Wert
+### The verdict on ANANKE: ❌ not passed
 
-`42` ist auf ANANKE ein **unbezeugtes Potential**, kein Wert. Es wird zum Wert erst durch
-die Bezeugung eines zweiten Ausführungskontexts. Es gibt **keine Instruktion**, die ein
-Potential lokal in einen Wert überführt.
+The first version of this document claimed that ANANKE passes the test because the
+reductions to multi-party computation and two-phase commit do not take hold. That was
+**checked too comfortably** — only the reductions that do not fit anyway were refuted.
 
-Das ist der Unterschied zu einer zweistelligen Funktion (`f(a,b) braucht a und b` — trivial,
-jede Sprache): Hier ist nicht ein *Rechenschritt* zweistellig, sondern **Wert-Sein selbst**
-ist an Bezeugung gebunden.
+The reduction that fits is: **"2-of-2 co-signature on a deliberately restricted
+VM."** It predicts the behavior in full — every value needs two signatures.
+Nothing is lost. By the test as formulated, ANANKE is therefore **decoration**.
 
-### Die Ehrlichkeits-Grenze (vorab, nicht nachträglich)
+The obvious rescue attempt fails as well: were the witness allowed to *co-determine
+the content* of the value, the result would be `f(proposal, contribution)` — a two-place
+function, that is, a *more familiar* category than the one being escaped. With scalars
+there is no semantic remainder: `Value(42)`, co-determined by `+5`, is `Value(47)`.
 
-Eine VM kann **nicht** beweisen, dass am anderen Ende ein anderer Mensch sitzt. Ein Mensch
-kann zwei Kontexte betreiben, zwei Schlüssel halten. **Das behaupten wir auch nicht.**
+### The objection to the test itself (open, contested)
 
-Was behauptet wird, ist am Instruktionssatz ablesbar und nachprüfbar:
+The test has a problem larger than ANANKE: **it classifies too much as
+decoration.** Linear logic → "resource accounting". Ownership types → "affine types
+plus region inference". λ-calculus → "substitution". All reducible, none decorative.
 
-> Der ISA enthält **keinen Pfad**, auf dem innerhalb eines einzigen Ausführungskontexts
-> aus einem Potential ein Wert wird.
+The reason is Church-Turing: every computable system *is* functions and flags.
+Reducibility is therefore universal — and what holds universally distinguishes nothing.
+The test confuses **reducibility** with **decoration**.
 
-Das ist exakt die Disziplin von PhiloScript: dort war der JS-Wirt die eingestandene
-Erdungs-Caveat, hier ist es die Kontext-Unabhängigkeit. Präzise behaupten, was gilt —
-und nichts darüber hinaus.
+**Proposed replacement — generativity instead of irreducibility:**
+
+> Would the non-philosophical framing have produced this artifact?
+
+For ANANKE the answer was: no. Nobody who builds a co-signature substrate out of
+expediency has **the literal `42` co-signed**. That is perverse as engineering
+and follows only from the premise. The retelling describes the result correctly — it
+would never have produced it.
+
+> ⚠️ **Open decision, not settled.** Whether this replacement holds is contested. The
+> counter-argument: generativity is harder to falsify than retellability and
+> risks becoming self-certification. The switch would also act back on
+> PhiloScript's METHOD.md, where the same test carries the argument —
+> a closed project. **Until that is decided, what holds here is:** ANANKE does not pass
+> the inherited test, and that stands here in place of any glossing over.
 
 ---
 
-## Was ANANKE NICHT ist
+## The decision ✅ (2026-08-04)
 
-Ehrlichkeit vorab, nach dem Vorbild von PhiloScripts hard claim boundary:
+**Candidate B — presupposition #3: "computation is possible alone" is suspended.**
 
-- **Keine Gebrauchssprache.** Niemand wird darin produktiv programmieren.
-- **Kein Alignment-Beitrag.** Löst nicht, wie KI an menschliche Werte gebunden wird.
-- **Keine Behauptung über die Hardware.** Die VM läuft auf einem gewöhnlichen Rechner;
-  das darunterliegende Silizium bleibt klassisch. Die eingestandene Erdungs-Caveat.
-- **Keine Revolution der Informatik.** Der Anspruch ist präzise: *eine* metaphysische
-  Voraussetzung von Berechnung wird strukturell aufgehoben, und das ist vorführbar.
+On ANANKE a single context cannot constitute a value. Not some values —
+**not a single one**. That makes it a condition of possibility and not a feature.
+
+Rejected: candidate A (#2, Wu Wei) — "ripeness" collapses into dataflow programming
+(in existence since 1974) as long as it means nothing other than "dependencies
+satisfied"; that is conceptually unresolved. Candidate C (#1, Anatta) — the risk of
+becoming a mere memory-model trick.
+
+### The load-bearing construction: a literal is not a value
+
+`42` is on ANANKE an **unattested Potential**, not a value. It becomes a value only
+through the Bezeugung (witnessing, the prose register for attestation) of a second
+execution context. There is **no instruction** that turns a Potential into a value
+locally.
+
+That is the difference from a two-place function (`f(a,b) needs a and b` — trivial,
+every language has it): here it is not a *computation step* that is two-place;
+**being a value itself** is bound to Bezeugung.
+
+### The hard claim boundary (drawn in advance, not after the fact)
+
+A VM **cannot** prove that another human sits at the other end. One human
+can operate two contexts, hold two keys. **We do not claim that either.**
+
+What is claimed can be read off the instruction set and checked:
+
+> The ISA contains **no path** along which, within a single execution context,
+> a Potential becomes a value.
+
+That is exactly PhiloScript's discipline: there the JS host was the acknowledged
+grounding caveat, here it is context independence. Claim precisely what holds —
+and nothing beyond it.
 
 ---
 
-## Abgrenzung zu PhiloScript
+## What ANANKE is NOT
+
+Honesty in advance, on the model of PhiloScript's hard claim boundary:
+
+- **Not a language for use.** Nobody will program productively in it.
+- **Not an alignment contribution.** It does not solve how AI is bound to human values.
+- **Not a claim about the hardware.** The VM runs on an ordinary computer;
+  the silicon underneath stays classical. The acknowledged grounding caveat.
+- **Not a revolution in computer science.** The claim is precise: *one* metaphysical
+  presupposition of computation is structurally suspended, and that can be demonstrated.
+
+---
+
+## Demarcation from PhiloScript
 
 | | PhiloScript | ANANKE |
 |---|---|---|
-| Ebene | Grammatik (was sagbar ist) | Substrat (was vollziehbar ist) |
-| Artefakt | Transpiler nach JavaScript | Eigener Bytecode + eigene VM |
-| Claim | Gegenthese ist unausdrückbar | Voraussetzung ist aufgehoben |
-| Status | ✅ abgeschlossen, 59/59 Sprachfälle + 9/9 Falsifizierer | frühe Konzeptvalidierung, 9/9 MUST-BLOCK-Fälle |
+| Level | grammar (what is sayable) | substrate (what is enactable) |
+| Artifact | transpiler to JavaScript | its own bytecode + its own VM |
+| Claim | the counter-thesis is inexpressible | the presupposition is suspended |
+| Status | ✅ closed, 59/59 language cases + 9/9 falsifiers | early concept validation, 9/9 MUST-BLOCK cases |
 
-PhiloScript bleibt unangetastet. ANANKE ist der Nachfolger, nicht die Fortsetzung.
+PhiloScript remains untouched. ANANKE is the successor, not the continuation.
 
 ---
 
-*Nächster Schritt: Entscheidung zwischen Kandidat A, B und C — inklusive Umerzähl-Test
-gegen bestehende Systeme, bevor eine Zeile Code entsteht.*
+*Next step: a decision between candidates A, B and C — including a retelling test
+against existing systems, before a line of code is written.*

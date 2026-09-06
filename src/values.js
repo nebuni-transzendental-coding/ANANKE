@@ -1,17 +1,17 @@
-// ANANKE - Die zwei Seinsarten.
+// ANANKE - The two modes of being.
 //
-// Ein Literal erzeugt IMMER ein Potential, nie einen Wert. Das ist die tragende
-// Setzung der Maschine (siehe DESIGN.md): Wert-Sein selbst ist an Bezeugung durch
-// einen zweiten Ausfuehrungskontext gebunden.
+// A literal ALWAYS produces a Potential, never a Value. That is the load-bearing
+// premise of the machine (see DESIGN.md): being a value is itself bound to
+// Bezeugung (witnessing, the prose register for attestation) by a second
+// execution context.
 //
-// Beide Arten sind eingefroren - eine Seinsart laesst sich nicht nachtraeglich
-// umschreiben.
+// Both kinds are frozen - a mode of being cannot be rewritten after the fact.
 
 const POTENTIAL = 'potential';
 const VALUE = 'value';
 
-// Potential - ein Vorschlag. Traegt eine Zahl, ist aber KEIN Wert.
-// offerId wird gesetzt, sobald das Potential dem Peer angeboten wurde (OFFER).
+// Potential - a proposal. Carries a number, but is NOT a value.
+// offerId is set as soon as the Potential has been offered to the peer (OFFER).
 function Potential(n, offerId) {
     return Object.freeze({
         kind: POTENTIAL,
@@ -23,7 +23,7 @@ function Potential(n, offerId) {
     });
 }
 
-// Value - ein bezeugter Wert. Existiert. Nur damit ist Berechnung moeglich.
+// Value - an attested value. Exists. Only with it is computation possible.
 function Value(n) {
     return Object.freeze({
         kind: VALUE,
@@ -42,7 +42,7 @@ function isValue(x) {
     return !!x && x.kind === VALUE;
 }
 
-// Export fuer Browser (globale Funktionen) und Node.js
+// Export for the browser (global functions) and for Node.js
 if (typeof module !== 'undefined' && module.exports) {
     module.exports = {
         POTENTIAL: POTENTIAL,

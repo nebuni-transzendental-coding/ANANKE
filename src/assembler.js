@@ -1,10 +1,10 @@
-// ANANKE - Assembler: lesbarer Text -> Programm (Liste von Instruktionen).
+// ANANKE - Assembler: readable text -> program (a list of instructions).
 //
-// Bewusst minimal. ANANKE ist kein Sprach-Design-Projekt; der Beweis liegt im
-// Instruktionssatz (DESIGN.md), nicht in der Oberflaeche.
+// Deliberately minimal. ANANKE is not a language-design project; the argument
+// sits in the instruction set (DESIGN.md), not in the surface syntax.
 //
 // Syntax:
-//   PROPOSE 42        ; Kommentare nach ';' oder '//'
+//   PROPOSE 42        ; comments after ';' or '//'
 //   OFFER
 //   ATTEST
 //   SEAL
@@ -22,7 +22,7 @@ function assemble(source) {
     for (let i = 0; i < lines.length; i++) {
         let line = lines[i];
 
-        // Kommentare abschneiden
+        // strip comments
         const semi = line.indexOf(';');
         if (semi !== -1) line = line.slice(0, semi);
         const slashes = line.indexOf('//');
@@ -36,17 +36,17 @@ function assemble(source) {
 
         if (OPS_WITH_ARG.indexOf(op) !== -1) {
             if (parts.length < 2) {
-                throw new Error('Zeile ' + (i + 1) + ': ' + op + ' braucht ein Argument.');
+                throw new Error('Line ' + (i + 1) + ': ' + op + ' needs an argument.');
             }
             const n = Number(parts[1]);
             if (!isFinite(n)) {
-                throw new Error('Zeile ' + (i + 1) + ': "' + parts[1] + '" ist keine Zahl.');
+                throw new Error('Line ' + (i + 1) + ': "' + parts[1] + '" is not a number.');
             }
             program.push({ op: op, arg: n, line: i + 1 });
         } else if (OPS_NO_ARG.indexOf(op) !== -1) {
             program.push({ op: op, arg: null, line: i + 1 });
         } else {
-            throw new Error('Zeile ' + (i + 1) + ': unbekannte Instruktion "' + parts[0] + '".');
+            throw new Error('Line ' + (i + 1) + ': unknown instruction "' + parts[0] + '".');
         }
     }
 

@@ -1,17 +1,17 @@
-// ANANKE - Der Kanal zwischen Ausfuehrungskontexten.
+// ANANKE - The channel between execution contexts.
 //
-// Entscheidung C (DESIGN.md): Der Transport ist austauschbar. Der Claim haengt am
-// Instruktionssatz, nicht am Kanal. v0 nutzt diesen In-Memory-Bus (headless testbar);
-// eine TCP-Fassung kann dieselbe Schnittstelle bedienen: connect / send / poll.
+// Decision C (DESIGN.md): the transport is interchangeable. The claim hangs on the
+// instruction set, not on the channel. v0 uses this in-memory bus (testable headless);
+// a TCP version can serve the same interface: connect / send / poll.
 //
-// Nachrichten-Arten:
-//   { type: 'offer',       from, offerId, n }  - ein Potential wird zur Bezeugung angeboten
-//   { type: 'attestation', from, offerId }     - eine Bezeugung kehrt zurueck
+// Message kinds - "Bezeugung" is witnessing, the prose register for attestation:
+//   { type: 'offer',       from, offerId, n }  - a Potential is offered up for Bezeugung
+//   { type: 'attestation', from, offerId }     - a Bezeugung comes back
 
 class Bus {
     constructor() {
         this.inboxes = new Map();
-        this.log = [];   // vollstaendige Zustellhistorie (fuer Demo/Nachvollzug)
+        this.log = [];   // complete delivery history (for the demo, for tracing)
     }
 
     connect(name) {
@@ -20,8 +20,8 @@ class Bus {
 
     send(to, msg) {
         if (!this.inboxes.has(to)) {
-            // Kein solcher Kontext: die Nachricht kommt nie an. Kein Fehler -
-            // Zustellung an einen nicht existierenden Anderen ist schlicht kein Ereignis.
+            // No such context: the message never arrives. Not an error -
+            // delivery to an Other that does not exist is simply not an event.
             this.log.push({ delivered: false, to: to, msg: msg });
             return false;
         }

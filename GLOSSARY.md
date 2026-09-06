@@ -1,84 +1,85 @@
-# ANANKE — Glossar
+# ANANKE — Glossary
 
-Stand: 2026-08-09
+As of: 2026-08-09
 
-Dieses Dokument existiert, weil ein Review zu Recht Begriffs-Drift bemängelt hat:
-„Ausführungskontext / Kontext / Peer / der Andere" und „Bezeugung / Zeuge / Attestierung"
-wurden synonym gebraucht, jeweils mit anderer Konnotation. Genau dort schleicht sich
-philosophisches Gewicht **ohne Argument** ein. Bei einem Projekt, dessen Wert die Präzision
-seiner Behauptung ist, ist das ein Substanzproblem, keine Stilfrage.
+This document exists because a review rightly objected to terminological drift:
+"execution context / context / peer / the Other" and "Bezeugung (witnessing, the prose
+register for attestation) / witness / attestation" were used as synonyms, each with a
+different connotation. That is exactly where philosophical weight creeps in **without an
+argument**. In a project whose value is the precision of its claim, that is a problem of
+substance, not a question of style.
 
-**Regel:** In Code und technischen Abschnitten gilt die technische Spalte. Die
-philosophische Lesart darf danebenstehen — aber nie als Begründung eines technischen
-Sachverhalts.
+**Rule:** in code and in technical sections the technical column governs. The
+philosophical reading may stand alongside it — but never as the justification of a
+technical fact.
 
 ---
 
-## Maschine und Beteiligte
+## Machine and participants
 
-| Begriff | Technisch (verbindlich) | Philosophische Lesart (nie beweisführend) |
+| Term | Technical (binding) | Philosophical reading (never load-bearing) |
 |---------|-------------------------|-------------------------------------------|
-| **Substrat** | Ein berechenbares System mit festgelegtem Übergang und Beobachtungsschnittstelle. Für ANANKE: Instruktionssatz, Kontext-Zustand und Bus zusammen. Der Begriff darf beweisführend stehen. | „Das, worauf alles Weitere aufruht" — die Lesart, die den Projekttitel trägt. Sie trägt keine Behauptung. |
-| **Ausführungskontext** / **Kontext** | Eine `Context`-Instanz: Stack, Programmzähler, Ein-/Ausgangs-Warteschlangen, Status. Der einzige technische Begriff für einen Beteiligten. | — |
-| **Peer** | Der Name genau *eines* anderen Kontexts, an den Angebote gehen (`this.peer`). Streng paarig. | — |
-| **der Andere** | **Kein technischer Begriff.** Umgangssprachlich für „der Peer". | Trägt die Ubuntu-Konnotation. Darf in Prosa stehen, nie in einer Beweisführung. |
-| **Zeuge** | **Kein technischer Begriff.** Der Kontext, der gerade `ATTEST` ausführt. | Suggeriert Urteilsfähigkeit, die die Maschine nicht hat — `ATTEST` bezeugt blind. |
+| **Substrate** | A computable system with a fixed transition and an observation interface. For ANANKE: instruction set, context state and bus together. The term may stand load-bearing. | "That on which everything else rests" — the reading that carries the project title. It carries no claim. |
+| **Execution context** / **Context** | A `Context` instance: stack, program counter, incoming/outgoing queues, status. The only technical term for a participant. | — |
+| **Peer** | The name of exactly *one* other context to which offers go (`this.peer`). Strictly pairwise. | — |
+| **the Other** | **Not a technical term.** Colloquial for "the peer". | Carries the Ubuntu connotation. May stand in prose, never in an argument. |
+| **witness** | **Not a technical term.** The context that is currently executing `ATTEST`. | Suggests a capacity for judgment that the machine does not have — `ATTEST` attests blindly. |
 
-> ⚠️ **Pluralität vs. Dualität.** „Ubuntu" (*Ich bin, weil **wir** sind*) impliziert
-> Mehrzahl. ANANKE modelliert genau **einen** Anderen (`peer` ist ein einzelnes Feld).
-> Naming und Artefakt driften hier auseinander; mehr als zwei Kontexte sind nicht
-> implementiert.
+> ⚠️ **Plurality vs. duality.** "Ubuntu" (*I am because **we** are*) implies a
+> plural. ANANKE models exactly **one** Other (`peer` is a single field).
+> Naming and artifact drift apart here; more than two contexts are not
+> implemented.
 
 ---
 
-## Vorgänge
+## Operations
 
-| Begriff | Technisch (verbindlich) | Anmerkung |
+| Term | Technical (binding) | Note |
 |---------|-------------------------|-----------|
-| **Angebot** (`offer`) | Nachricht `{type:'offer', from, offerId, n}`, erzeugt von `OFFER`. | Wird **nicht** an die Peer-Identität gebunden — jedes fremde Angebot landet in der Queue. |
-| **Attestierung** (`attestation`) | Nachricht `{type:'attestation', from, offerId}`, erzeugt von `ATTEST`. | Wird **an die Peer-Identität gebunden**; fremde Absender werden verworfen. |
-| **Bezeugung** | Synonym für Attestierung. In Prosa bevorzugt, in Codekommentaren zulässig. | Kein eigener Mechanismus. |
-| **Versiegeln** (`SEAL`) | Der einzige Übergang `Potential → Value`. Verlangt eine eingegangene, peer-gebundene Attestierung. | Die einzige *Genesis*. |
+| **Offer** (`offer`) | Message `{type:'offer', from, offerId, n}`, produced by `OFFER`. | Is **not** bound to the peer identity — every foreign offer lands in the queue. |
+| **Attestation** (`attestation`) | Message `{type:'attestation', from, offerId}`, produced by `ATTEST`. | Is **bound to the peer identity**; foreign senders are discarded. |
+| **Bezeugung** | Synonym for attestation. Preferred in prose, permitted in code comments. | Not a mechanism of its own. |
+| **Sealing** (`SEAL`) | The only transition `Potential → Value`. Requires an attestation that has arrived and is peer-bound. | The only *genesis*. |
 
 ---
 
-## Seinsarten und Stadien
+## Modes of being and stages
 
-Ein Review merkte an, die Doks sprächen von *zwei* Seinsarten, während der Code *vier*
-Zustände führe. Beides stimmt — es sind verschiedene Kategorien:
+A review noted that the docs speak of *two* modes of being while the code carries *four*
+states. Both are right — they are different categories:
 
-**Seinsarten** (zwei, in `values.js`, sie sind das Ontologische):
+**Modes of being** (two, in `values.js`; they are the ontological part):
 
 | | |
 |---|---|
-| `Potential(n)` | Ein Vorschlag. Trägt eine Zahl, ist **kein Wert**. Nichts kann damit berechnet werden. |
-| `Value(n)` | Ein bezeugter Wert. Existiert. |
+| `Potential(n)` | A proposal. Carries a number, is **not a value**. Nothing can be computed with it. |
+| `Value(n)` | An attested value. It exists. |
 
-**Stadien** (vier, im Lebenszyklus, sie sind das Prozedurale):
+**Stages** (four, in the life cycle; they are the procedural part):
 
-1. vorgeschlagen — `Potential`, `offerId === null`
-2. angeboten — `Potential`, `offerId` gesetzt
-3. bezeugt — Attestierung liegt vor, aber `SEAL` noch nicht ausgeführt
-4. versiegelt — `Value`
+1. proposed — `Potential`, `offerId === null`
+2. offered — `Potential`, `offerId` set
+3. attested — an attestation has arrived, but `SEAL` has not yet been executed
+4. sealed — `Value`
 
-Stadium 1–3 sind alle dieselbe Seinsart (`Potential`). Die Rede von „zwei Seinsarten" ist
-korrekt; die Rede von „zwei Zuständen" wäre es nicht.
+Stages 1–3 are all the same mode of being (`Potential`). Speaking of "two modes of being"
+is correct; speaking of "two states" would not be.
 
 ---
 
-## Begriffe der Beweisführung
+## Terms of the argument
 
-| Begriff | Bedeutung (verbindlich) | Anmerkung |
+| Term | Meaning (binding) | Note |
 |---------|-------------------------|-----------|
-| **Ehrlichkeits-Grenze** | Die vorab — nicht nachträglich — gezogene Linie zwischen dem, was am Artefakt ablesbar ist, und dem, was darüber hinaus behauptet würde. Für ANANKE: der ISA enthält keinen Pfad von Potential zu Value innerhalb eines Kontexts; über den Menschen am anderen Ende wird nichts behauptet. Siehe [CONCEPT.md](./CONCEPT.md). | **Dasselbe Konzept heißt im Schwesterprojekt PhiloScript auf Englisch *hard claim boundary*.** Zwei Sprachen, ein Begriff — wer beide Repositories liest, liest hier nicht zwei Ideen. |
+| **hard claim boundary** | The line, drawn in advance and not after the fact, between what can be read off the artifact and what would be claimed beyond it. For ANANKE: the ISA contains no path from Potential to Value within a single context; nothing is claimed about the human at the other end. See [CONCEPT.md](./CONCEPT.md). | **The term is taken over verbatim from the sister project PhiloScript.** One term, not two — whoever reads both repositories does not read two ideas here. |
 
 ---
 
-## Begriffe, die *nicht* verwendet werden dürfen
+## Terms that may *not* be used
 
-| Verboten | Warum |
+| Forbidden | Why |
 |----------|-------|
-| „beweist" für das Erschöpfungsargument | Es ist Code-Inspektion, kein Beweis. Siehe [DESIGN.md](./DESIGN.md). |
-| „ontologisch statt koordinativ" | Prosa ohne operative Deckung; gestrichen 2026-08-09. |
-| „anderer Mensch", „anderer Geist" | Die Maschine kann das nicht unterscheiden — sie sieht einen zweiten Kontext. |
-| „revolutionär" | Anti-Overclaim-Regel des Projekts. |
+| "proves" for the exhaustion argument | It is code inspection, not a proof. See [DESIGN.md](./DESIGN.md). |
+| "ontological rather than coordinative" | Prose without operational backing; struck 2026-08-09. |
+| "another human", "another mind" | The machine cannot tell the difference — it sees a second context. |
+| "revolutionary" | The project's anti-overclaim rule. |
