@@ -1,8 +1,8 @@
 # ANANKE
 
 **Type:** research artifact · not an application
-**Status:** 9/9 MUST-BLOCK tests green (`npm test`, 2026-09-05)
-**Runs:** `node demo/alone_and_together.js` — no dependencies, Node.js ≥14
+**Status:** 12/12 green — 11 must-block cases, 1 boundary case (`npm test`, 2026-10-08)
+**Runs:** `node demo/alone_and_together.js` — no dependencies; tested on Node.js 22 and 24
 **Not included:** a language for use, an alignment contribution, a proof (only an exhaustion argument), TCP transport
 
 Claim precisely what holds and nothing beyond it — that is the rule behind these
@@ -64,6 +64,10 @@ co-signature on a deliberately restricted VM"* predicts the behavior in full. Wh
 survives is weaker and checkable — that the constraint was **generative**. Nobody
 building a co-signature substrate out of expediency would have the literal `42` co-signed.
 
+**What came out, in one line:** the premise can be enforced in a substrate, and the
+mechanism it forces is one computer science already has a name for. The premise
+generated the design; it did not produce a new kind of mechanism.
+
 Three artifacts, one investigation, each at its own level:
 
 | | Where the premise sits |
@@ -113,15 +117,15 @@ missing, and it is not claimed.
 ## Status
 
 ```bash
-npm test    # MUST-BLOCK suite: 9/9
+npm test    # 11 must-block cases + 1 boundary case
 npm run demo
 ```
 
 | | |
 |---|---|
 | Instruction set | 7 ops, fully implemented |
-| MUST-BLOCK suite | 9/9 green (incl. 2 configuration attacks) |
-| Transport | in-memory bus (v0), lossless and delivering immediately; a TCP version is open |
+| MUST-BLOCK suite | 12/12 green: 11 must-block cases (incl. 2 configuration and 2 channel attacks), 1 boundary case that runs through by design |
+| Transport | in-memory bus (v0), lossless and delivering immediately; the bus, not the sender, writes the sender's name (Decision E); no TCP transport |
 | Maturity | **Early concept validation.** The core claim runs; everything else is missing. |
 
 ### A refuted claim, documented (2026-08-09)
@@ -138,6 +142,21 @@ carries the most important lesson of the project: **a falsification test that ch
 the instruction set backs only the instruction set.** Details in
 [DESIGN.md](./DESIGN.md), Decision D.
 
+### The same lesson, a second time (2026-10-08)
+
+The repair above bound a Bezeugung to the peer's name — but to the name **the sender wrote
+into the message**. The bus delivered any `from`. One context, with no peer on the bus at
+all, plus one message claiming to come from that peer: `Value(42)`. The suite was 9/9
+green; its forgery case had used a made-up stranger, the one sender the binding was built
+to reject.
+
+Repaired: the bus writes the sender itself, and a name can be held by only one endpoint
+(`NAME_TAKEN`). Two channel attacks are test cases now, and so is the place where the
+claim stops — if the host itself holds the peer's name, it *is* the Other, and that case
+runs through by design. Details in [DESIGN.md](./DESIGN.md), Decision E. The lesson, one
+place further out: **a forgery test that tries only the forgery the guard was built for
+backs only that forgery.**
+
 ---
 
 ## What ANANKE does **not** claim
@@ -147,8 +166,10 @@ the instruction set backs only the instruction set.** Details in
 > exclusively this: the instruction set contains no path from Potential to Value
 > within a single execution context.
 
-Likewise: JavaScript as the host is the acknowledged grounding caveat. And: no language
-for use, no alignment contribution, no revolution in computer science.
+Likewise: JavaScript as the host is the acknowledged grounding caveat — what counts as
+the public interface (in scope) and what as reaching around it (the trusted host) is
+drawn in [DESIGN.md](./DESIGN.md), Decision E. And: no language for use, no alignment
+contribution, no revolution in computer science.
 
 These limits are stated here because the credibility of the work depends on their being
 named as clearly as the success.
@@ -172,6 +193,59 @@ co-signed. The retelling describes the result correctly — it would never have 
 Whether generativity should replace the retelling test as the criterion is an **open,
 contested question** (details and the counter-argument in [CONCEPT.md](./CONCEPT.md)). It
 is not decided here in the project's favor.
+
+---
+
+## Related work
+
+ANANKE's mechanism has well-known relatives, and the retelling above names the closest:
+
+- **Co-signature and dual control.** 2-of-2 multisignature schemes, the two-person rule,
+  four-eyes approval: an action takes effect only with a second party's consent. ANANKE
+  applies this to *being a value at all*, down to the literal — which is the part no
+  engineer would choose, and the only part claimed.
+- **Endorsement in information-flow control.** In integrity-tracking systems (for
+  example Myers and Liskov's decentralized label model, as used in Jif) data can only
+  gain trust through an explicit endorsement by an authority. ANANKE's `SEAL` is an
+  endorsement that the endorsing context can never grant itself.
+- **"Make illegal states unrepresentable"** — Yaron Minsky's maxim, which the sister
+  project [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript)
+  carries into grammar. ANANKE moves it from what can be written to what can be performed.
+
+---
+
+## A note on names
+
+*Ananke* (Ἀνάγκη) is the Greek personification of necessity. The name is also used by
+an unrelated research project, the provenance framework for stream processing by
+Palyvos-Giannas et al. (PVLDB 14(3), 2021); there is no connection.
+
+"Transcendental" is used by analogy with Kant — for him it names the conditions under
+which knowledge of objects is possible at all; here, the conditions under which this
+machine can compute. The analogy lies in the shape of the question and claims nothing
+about Kant. The word also appears in Yusuke Endoh's *transcendental programming*
+(programs written to self-imposed, impractical constraints) — a different sense, though
+a related spirit.
+
+---
+
+## How this was made
+
+This repository was built with AI assistance. Every commit carries a `Co-Authored-By`
+line naming the Claude model (Anthropic) that worked on it. The questions, the criteria
+and the decisions are Jonas Landeck's — what to test, which result to keep, which claim
+to withdraw (the two refutations above among them), and what to publish. Code and prose
+were drafted together with the models and kept only after they had been run and checked;
+the status line at the top is a measured run, with its command and date.
+
+---
+
+## Refute this
+
+The claim is narrow on purpose, so that it can fail. If you find a way to reach a
+`Value` from a single context through the public interface — a program, a configuration,
+a sequence of bus calls — please open an issue. Two such ways have been found so far;
+both are documented above, and both are now test cases.
 
 ---
 

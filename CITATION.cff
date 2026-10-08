@@ -14,9 +14,11 @@ abstract: >-
   context, potentials cannot be computed with or displayed, and self-attestation
   is refused. The evidence is a must-block suite rather than a feature, and the
   argument for it is an exhaustion argument over the instruction set, not a
-  proof. Deliberately narrow: an in-memory bus stands in for a transport, and an
-  earlier version of the central claim is documented as refuted rather than
-  removed - it was 7/7 green while a peer === self configuration made it false.
+  proof. Deliberately narrow: an in-memory bus stands in for a transport, and two
+  earlier versions of the central claim are documented as refuted rather than
+  removed - one was 7/7 green while a peer === self configuration made it false,
+  the other 9/9 green while a message claiming the peer's name did. Built with AI
+  assistance; see the README, "How this was made".
 keywords:
   - research-artifact
   - virtual-machine

@@ -2,7 +2,7 @@
 
 **A virtual machine whose conditions of possibility are philosophically structured.**
 
-As of: 2026-08-09 · Status: early concept validation — the core claim runs, 9/9 MUST-BLOCK cases green
+As of: 2026-10-08 · Status: early concept validation — the core claim runs; test counts in the [README](./README.md) status line
 · Predecessor: [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript)
 · Successor: [KARENZ](https://github.com/nebuni-transzendental-coding/KARENZ)
 
@@ -11,15 +11,22 @@ As of: 2026-08-09 · Status: early concept validation — the core claim runs, 9
 ## North star
 
 PhiloScript showed that a philosophical counter-thesis can be made **grammatically**
-inexpressible. That is backed by two instances: 59/59 language cases, plus 9/9
-falsifiers against the embedding of the sub-languages in their host. The project
-is closed.
+inexpressible. That is backed by two instances, each with a must-reject suite, plus
+falsifiers against the embedding of the sub-languages in their host. That project
+stands on its own and is not extended here.
 
 ANANKE goes one level deeper. Not: *what can be said in this language?*
 But: **what must be true for computation to be possible at all?**
 
-That is "transcendental" in the literal, Kantian sense — not "beyond", but
-*the conditions of possibility*. In PhiloScript the philosophy sat in the grammar.
+That is ~~"transcendental" in the literal, Kantian sense~~ — not "beyond", but
+*the conditions of possibility*.
+
+> **Correction (2026-10-08).** Not "literal": for Kant, *transcendental* concerns the
+> conditions under which knowledge of objects is possible at all — not the conditions of
+> a machine. The word is borrowed **by analogy**, for the shape of the question, and
+> claims nothing about Kant.
+
+In PhiloScript the philosophy sat in the grammar.
 Here it is to sit in the **substrate**: in what the machine can do at all,
 before any program is written.
 
@@ -100,10 +107,21 @@ would never have produced it.
 
 > ⚠️ **Open decision, not settled.** Whether this replacement holds is contested. The
 > counter-argument: generativity is harder to falsify than retellability and
-> risks becoming self-certification. The switch would also act back on
+> risks becoming self-certification. ~~The switch would also act back on
 > PhiloScript's METHOD.md, where the same test carries the argument —
-> a closed project. **Until that is decided, what holds here is:** ANANKE does not pass
+> a closed project.~~ **Until that is decided, what holds here is:** ANANKE does not pass
 > the inherited test, and that stands here in place of any glossing over.
+>
+> **Correction (2026-10-08).** The struck sentence contradicts the provenance note above:
+> the test does not appear in METHOD.md, so nothing there rests on it. What is true is the
+> reverse — PhiloScript was never put to this test. METHOD.md now applies it in hindsight.
+>
+> **Where the counter-argument went.** The successor
+> [KARENZ](https://github.com/nebuni-transzendental-coding/KARENZ) takes the
+> self-certification objection as its brief: it states generativity as a filter (F1) and
+> adds two guards against self-certification — a mirror that retries the test with a
+> finer category (F2) and falsifiers fixed before building (F3). Whether that settles the
+> question is still not decided here.
 
 ---
 
@@ -166,11 +184,16 @@ Honesty in advance, on the model of PhiloScript's hard claim boundary:
 | Level | grammar (what is sayable) | substrate (what is enactable) |
 | Artifact | transpiler to JavaScript | its own bytecode + its own VM |
 | Claim | the counter-thesis is inexpressible | the presupposition is suspended |
-| Status | ✅ closed, 59/59 language cases + 9/9 falsifiers | early concept validation, 9/9 MUST-BLOCK cases |
+| Status | complete as an artifact; must-reject suites plus embedding falsifiers | early concept validation; must-block suite plus one boundary case |
 
 PhiloScript remains untouched. ANANKE is the successor, not the continuation.
 
 ---
 
-*Next step: a decision between candidates A, B and C — including a retelling test
-against existing systems, before a line of code is written.*
+~~*Next step: a decision between candidates A, B and C — including a retelling test
+against existing systems, before a line of code is written.*~~
+
+> **Correction (2026-10-08).** This closing line outlived the work it announced: the
+> decision was taken on 2026-08-04 (candidate B, above), and the VM, the suite and the
+> demo exist. The same stale state had been corrected at the top of this document on
+> 2026-08-23 and missed here.
