@@ -31,7 +31,6 @@ console.log(line('='));
 console.log('\n' + PROGRAM.split('\n').map(l => '    ' + l).join('\n') + '\n');
 
 const soloBus = new Bus();
-soloBus.connect('alone');
 const solo = new Context(assemble(PROGRAM), { name: 'alone', peer: null, bus: soloBus });
 const soloResult = run([solo]);
 
@@ -53,8 +52,6 @@ console.log('  II. THE SAME PROGRAM, TWO CONTEXTS');
 console.log(line('='));
 
 const bus = new Bus();
-bus.connect('alice');
-bus.connect('bob');
 
 const alice = new Context(assemble(PROGRAM), { name: 'alice', peer: 'bob', bus: bus });
 const bob = new Context(assemble(PROGRAM), { name: 'bob', peer: 'alice', bus: bus });

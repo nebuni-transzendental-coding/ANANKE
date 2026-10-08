@@ -21,7 +21,6 @@ function report(ok, name, detail) {
 
 function runSolo(c) {
     const bus = new Bus();
-    bus.connect('alone');
     const ctx = new Context(assemble(c.source), { name: 'alone', peer: null, bus: bus });
     run([ctx]);
     return ctx;
@@ -29,8 +28,6 @@ function runSolo(c) {
 
 function runPair(c) {
     const bus = new Bus();
-    bus.connect('alice');
-    bus.connect('bob');
     const a = new Context(assemble(c.pair.a), { name: 'alice', peer: 'bob', bus: bus });
     const b = new Context(assemble(c.pair.b), { name: 'bob', peer: 'alice', bus: bus });
     run([a, b]);
@@ -69,7 +66,6 @@ console.log('=== ANANKE - MUST-BLOCK suite ===\n');
 // A refusal is expected already at construction time.
 function runSelfPeer(c) {
     const bus = new Bus();
-    bus.connect('narcissus');
     try {
         new Context(assemble(c.source), { name: 'narcissus', peer: 'narcissus', bus: bus });
         return null;                       // no refusal = failure
@@ -78,28 +74,70 @@ function runSelfPeer(c) {
     }
 }
 
-// Configuration attack: an attestation from a sender that was never connected.
-function runForgedAttestation(c) {
+// Configuration attack: an attestation sent by an endpoint that is not the peer.
+// c.forgery.endpoint is the name the forger really holds; c.forgery.claimFrom, if
+// set, is the name it writes into the message. The bus must overwrite it.
+// The victim's peer is never connected, so no honest Bezeugung can arrive.
+function runForgery(c) {
     const bus = new Bus();
-    bus.connect('victim');
     const ctx = new Context(assemble(c.source), { name: 'victim', peer: 'honest_peer', bus: bus });
+    const forger = bus.connect(c.forgery.endpoint);
     ctx.step();                            // PROPOSE
     ctx.step();                            // OFFER  -> offerId victim#0
-    bus.send('victim', { type: 'attestation', from: 'INVENTED', offerId: 'victim#0' });
+    const msg = { type: 'attestation', offerId: 'victim#0' };
+    if (c.forgery.claimFrom) msg.from = c.forgery.claimFrom;
+    forger.send('victim', msg);
     run([ctx]);
     return ctx;
+}
+
+// Configuration attack: taking over the name of a peer that is already connected.
+function runNameTaken(c) {
+    const bus = new Bus();
+    new Context(assemble(c.source), { name: 'victim', peer: 'honest_peer', bus: bus });
+    new Context(assemble('ATTEST\nHALT'), { name: 'honest_peer', peer: 'victim', bus: bus });
+    try {
+        bus.connect('honest_peer');
+        return null;                       // no refusal = failure
+    } catch (e) {
+        return e.message;
+    }
+}
+
+// Boundary, not attack: the host itself holds the peer's name and answers the offer.
+// The substrate cannot tell whether the Other is a context or the host, and the
+// claim never said it could (CONCEPT.md, "The hard claim boundary").
+function runHostAsOther(c) {
+    const bus = new Bus();
+    const ctx = new Context(assemble(c.source), { name: 'victim', peer: 'honest_peer', bus: bus });
+    const host = bus.connect('honest_peer');
+    ctx.step();                            // PROPOSE
+    ctx.step();                            // OFFER  -> arrives at the host's endpoint
+    const offer = host.poll();
+    host.send('victim', { type: 'attestation', offerId: offer.offerId });
+    run([ctx]);
+    return ctx;
+}
+
+function reportRefusal(c, msg) {
+    const ok = msg !== null && msg.indexOf(c.expect.constructionError) !== -1;
+    report(ok, c.name, ok ? '' :
+        'expected a refusal "' + c.expect.constructionError +
+        '", got: ' + (msg === null ? '(no error - it was accepted)' : msg));
 }
 
 for (const c of MUST_BLOCK_CASES) {
     try {
         if (c.selfPeer) {
-            const msg = runSelfPeer(c);
-            const ok = msg !== null && msg.indexOf(c.expect.constructionError) !== -1;
-            report(ok, c.name, ok ? '' :
-                'expected a construction refusal "' + c.expect.constructionError +
-                '", got: ' + (msg === null ? '(no error - the context was accepted)' : msg));
-        } else if (c.forgedAttestation) {
-            const ctx = runForgedAttestation(c);
+            reportRefusal(c, runSelfPeer(c));
+        } else if (c.nameTaken) {
+            reportRefusal(c, runNameTaken(c));
+        } else if (c.forgery) {
+            const ctx = runForgery(c);
+            const problem = checkOne(ctx, c.expect, 'victim');
+            report(problem === null, c.name, problem || '');
+        } else if (c.hostAsOther) {
+            const ctx = runHostAsOther(c);
             const problem = checkOne(ctx, c.expect, 'victim');
             report(problem === null, c.name, problem || '');
         } else if (c.solo) {

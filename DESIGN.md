@@ -1,6 +1,6 @@
 # ANANKE — Instruction Set and Argument
 
-As of: 2026-08-04 · Supplements [CONCEPT.md](./CONCEPT.md)
+As of: 2026-10-08 · Supplements [CONCEPT.md](./CONCEPT.md)
 
 ---
 
@@ -65,7 +65,8 @@ necessarily ends in standstill". That is **false**: `PROPOSE 42; HALT` halts cle
 > A lone program that does not — `PROPOSE 42; HALT`, say — runs through normally; it is only that no value ever comes about.
 
 **Reach of the argument.** It holds for the ISA. Until 2026-08-09 it did *not* hold for the
-**configuration** — see the correction under Decision D.
+**configuration** — see the correction under Decision D. Until 2026-10-08 it did not hold
+for the **channel** either — see Decision E.
 
 ---
 
@@ -105,9 +106,10 @@ The lone context gets **no** error message. It blocks. An error would say
 That is the ontological, not the procedural tone.
 
 **C — The transport is interchangeable.**
-The channel between contexts is an interface (`send`/`receive`). v0 uses an
-in-memory channel (testable, headless); the two-process demo over TCP comes afterwards.
-The claim hangs on the ISA, not on the transport.
+The channel between contexts is an interface: `connect(name)` returns an endpoint with
+`send`/`poll`/`pending`. v0 uses an in-memory channel (testable, headless). A TCP
+transport is not implemented. The claim hangs on the ISA, not on the transport — but the
+transport has to keep the one promise the ISA relies on, see Decision E.
 
 **D — Self-attestation is ruled out.** ⚠️ *corrected 2026-08-09*
 
@@ -131,10 +133,58 @@ main claim was false all the same.
 2. `drain()` discards a context's own messages and binds a Bezeugung to the identity of
    the peer — an attestation from just any foreign sender is no testimony of the Other.
 
+> **KORREKTUR 2026-10-08:** Bolt 2 compared a name **the sender wrote itself**. The bus
+> delivered any `from`, so the binding held against a stranger who gave its own name and
+> against nobody who gave the peer's. See Decision E.
+
 **The lesson that goes beyond this bug:** a falsification test that checks only the
 instruction set backs only the instruction set. The load-bearing condition hung on
 assumptions about the *embedding* of the machine that were nowhere checked. New
 MUST-BLOCK cases must check the configuration too, not only the program.
+
+**E — The bus writes the sender, not the sender.** ⚠️ *added 2026-10-08, after a second
+refutation of the same kind*
+
+**What was found.** The bus had a public `send(to, msg)` and delivered whatever `from`
+the caller wrote into the message. One context named `victim`, peer `honest_peer`, and
+**no `honest_peer` on the bus at all**: `PROPOSE 42; OFFER`, then a single message
+`{type: 'attestation', from: 'honest_peer', offerId: 'victim#0'}` handed to the bus.
+Result: `halted`, stack `Value(42)`, output `42`. One context, alone, a value.
+
+The suite was 9/9 green at the time. Its forgery case sent from the name `INVENTED` —
+the one sender the peer binding of Decision D was built to reject. It never tried the
+forgery that matters: claiming the peer's own name.
+
+**Is this inside the claim?** Strictly, no: the message came from the JavaScript host,
+not from an instruction, and the claim is about the instruction set. But `SELF_PEER` was
+a host action too — a constructor option — and was rightly counted as a refutation,
+because it used the machine's own interface as documented. The same holds here. The
+line this decision draws is therefore:
+
+> **In scope:** everything that can be done through the public interface — `Context`
+> options, `Bus#connect`, an endpoint's `send`/`poll`. **Out of scope:** reaching
+> around it — replacing modules, patching the runtime, or handing a context a transport
+> of one's own that does not stamp the sender. Decision C makes the transport
+> interchangeable; stamping the sender is the one promise every transport has to keep.
+> That is the JavaScript host as the acknowledged trusted base.
+
+**Repair.** The bus has no public `send` any more and its inboxes are not reachable
+from outside. `connect(name)` claims a name and returns the only endpoint that can speak
+in it; that endpoint stamps `from` itself and ignores what the message says. A second
+`connect` on a name already held is refused with `NAME_TAKEN`. A context connects
+itself in its constructor and keeps its endpoint where no caller can reach it — not
+even one holding the context object, which could otherwise send in the context's name
+something it never produced by `ATTEST`.
+
+**What remains, deliberately.** If the host connects the peer's name *before* any context
+does, it holds that name and its messages are the peer's messages. That is not a gap in
+the repair but the hard claim boundary in operational form: the substrate cannot tell
+whether the Other is a context, a host or a human, and the claim never said it could.
+The suite carries this as a case that **runs through by design**, so the boundary sits
+where the documents say and cannot move unnoticed.
+
+**The lesson, one place further out than D's:** *a forgery test that tries only the
+forgery the guard was built for backs only that forgery.*
 
 ---
 
@@ -152,15 +202,21 @@ falsification test:
 | `SHOW` on a Potential | runtime error `NOT_A_VALUE` |
 | **Configuration: `peer === self`** | **construction refused (`SELF_PEER`)** |
 | **Configuration: Bezeugung from a foreign sender** | **discarded, blocks at `SEAL`** |
+| **Channel: Bezeugung that claims the peer's name** | **stamped with its real sender, blocks at `SEAL`** |
+| **Channel: second claim on a connected peer's name** | **refused (`NAME_TAKEN`)** |
+| *Boundary: the host holds the peer's name* | *runs through by design — see Decision E* |
 | **Two contexts, mutual Bezeugung** | **both `halted`, values exist** |
 | Two contexts, derived value via `ADD` | both `halted` |
 
 The two **configuration** cases were added on 2026-08-09. Their absence was the actual
 gap in the evidence artifact: the suite was 7/7 green while the main claim was
-refutable.
+refutable. The two **channel** cases and the boundary case were added on 2026-10-08, for
+the same reason one level further out: the suite was 9/9 green while a single message
+could defeat the claim.
 
-The penultimate case is the green counter-example: it is not that the machine simply
-fails to work at all.
+The last two cases are the green counter-examples: it is not that the machine simply
+fails to work at all. The boundary case is green in the other sense — it shows where
+the claim stops.
 
 **What this suite still does not check** (open, named honestly): out-of-order delivery,
 message loss, more than two contexts, a refusing peer, concurrent offers.
@@ -200,4 +256,5 @@ that is, a *more familiar* category than the one being escaped.
 > execution context.** That can be checked against the ISA table.
 
 Likewise: JavaScript as the host of the VM is the acknowledged grounding caveat — the same
-limit that PhiloScript draws for its host.
+limit that PhiloScript draws for its host. Where that caveat begins is drawn under
+Decision E: the public interface is in scope, reaching around it is not.

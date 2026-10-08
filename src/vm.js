@@ -25,6 +25,11 @@ if (typeof module !== 'undefined' && module.exports) {
     };
 }
 
+// Each context's bus endpoint, kept out of reach of every caller (Decision E).
+// Were it a property, anyone holding the peer's Context object could send an
+// attestation in the peer's name that the peer never produced by ATTEST.
+const endpoints = new WeakMap();
+
 const STATUS = {
     RUNNING: 'running',
     BLOCKED: 'blocked',
@@ -37,7 +42,6 @@ class Context {
         opts = opts || {};
         this.name = opts.name || 'ctx';
         this.peer = opts.peer || null;   // null = there is no Other
-        this.bus = opts.bus || null;
 
         // SELF_PEER - the configuration attack that defeated the load-bearing
         // condition. Without this guard the outbox was the inbox: a single context
@@ -48,6 +52,11 @@ class Context {
             throw new Error('SELF_PEER: A context cannot be its own peer. ' +
                 'Self-attestation would defeat the load-bearing condition of the machine.');
         }
+
+        // Decision E: the context claims its own name on the bus and speaks only
+        // through the endpoint it gets back. The bus stamps "from"; a second claim
+        // on the same name is refused (NAME_TAKEN).
+        if (opts.bus) endpoints.set(this, opts.bus.connect(this.name));
 
         this.program = program;
         this.pc = 0;
@@ -67,9 +76,10 @@ class Context {
     // Sort incoming messages. A Bezeugung is state, an offer is work that
     // waits for ATTEST.
     drain() {
-        if (!this.bus) return;
+        const endpoint = endpoints.get(this);
+        if (!endpoint) return;
         let msg;
-        while ((msg = this.bus.poll(this.name)) !== null) {
+        while ((msg = endpoint.poll()) !== null) {
             // Own messages attest nothing - testimony about oneself is not testimony.
             if (msg.from === this.name) continue;
 
@@ -130,10 +140,9 @@ class Context {
         }
 
         // Without a peer the message goes nowhere - not an error, simply no event.
-        if (this.bus && this.peer) {
-            this.bus.send(this.peer, {
-                type: 'offer', from: this.name, offerId: offerId, n: top.n
-            });
+        const endpoint = endpoints.get(this);
+        if (endpoint && this.peer) {
+            endpoint.send(this.peer, { type: 'offer', offerId: offerId, n: top.n });
         }
         return this.advance();
     }
@@ -145,10 +154,9 @@ class Context {
             return this.block(ins, 'No offer from an Other present.');
         }
         const offer = this.incomingOffers.shift();
-        if (this.bus) {
-            this.bus.send(offer.from, {
-                type: 'attestation', from: this.name, offerId: offer.offerId
-            });
+        const endpoint = endpoints.get(this);
+        if (endpoint) {
+            endpoint.send(offer.from, { type: 'attestation', offerId: offer.offerId });
         }
         return this.advance();
     }
@@ -244,9 +252,8 @@ function run(contexts, maxRounds) {
         const noneCanProceed = contexts.every(c =>
             c.status === STATUS.BLOCKED || c.status === STATUS.HALTED || c.status === STATUS.ERROR);
         const messagesInFlight = contexts.some(c => {
-            if (!c.bus) return false;
-            const box = c.bus.inboxes.get(c.name);
-            return !!box && box.length > 0;
+            const endpoint = endpoints.get(c);
+            return !!endpoint && endpoint.pending() > 0;
         });
 
         if (noneCanProceed && !messagesInFlight) break;   // standstill

@@ -1,6 +1,6 @@
 # ANANKE — Glossary
 
-As of: 2026-08-09
+As of: 2026-10-08
 
 This document exists because a review rightly objected to terminological drift:
 "execution context / context / peer / the Other" and "Bezeugung (witnessing, the prose
@@ -22,6 +22,7 @@ technical fact.
 | **Substrate** | A computable system with a fixed transition and an observation interface. For ANANKE: instruction set, context state and bus together. The term may be used as load-bearing. | "That on which everything else rests" — the reading that carries the project title. It carries no claim. |
 | **Execution context** / **Context** | A `Context` instance: stack, program counter, incoming/outgoing queues, status. The only technical term for a participant. | — |
 | **Peer** | The name of exactly *one* other context to which offers go (`this.peer`). Strictly pairwise. | — |
+| **Endpoint** | What `Bus#connect(name)` returns: the only handle that can send in that name. It writes `from` itself. A name has at most one endpoint (`NAME_TAKEN`); a context keeps its own out of reach. | — |
 | **the Other** | **Not a technical term.** Colloquial for "the peer". | Carries the Ubuntu connotation. May stand in prose, never in an argument. |
 | **witness** | **Not a technical term.** The context that is currently executing `ATTEST`. | Suggests a capacity for judgment that the machine does not have — `ATTEST` attests blindly. |
 
@@ -36,8 +37,8 @@ technical fact.
 
 | Term | Technical (binding) | Note |
 |---------|-------------------------|-----------|
-| **Offer** (`offer`) | Message `{type:'offer', from, offerId, n}`, produced by `OFFER`. | Is **not** bound to the peer identity — every foreign offer lands in the queue. |
-| **Attestation** (`attestation`) | Message `{type:'attestation', from, offerId}`, produced by `ATTEST`. | Is **bound to the peer identity**; foreign senders are discarded. |
+| **Offer** (`offer`) | Message `{type:'offer', from, offerId, n}`, produced by `OFFER`. `from` is written by the bus. | Is **not** bound to the peer identity — every foreign offer lands in the queue. |
+| **Attestation** (`attestation`) | Message `{type:'attestation', from, offerId}`, produced by `ATTEST`. `from` is written by the bus. | Is **bound to the peer identity**; foreign senders are discarded. Until 2026-10-08 the identity was whatever the sender wrote — see [DESIGN.md](./DESIGN.md), Decision E. |
 | **Bezeugung** | Synonym for attestation. Preferred in prose, permitted in code comments. | Not a mechanism of its own. |
 | **Sealing** (`SEAL`) | The only transition `Potential → Value`. Requires an attestation that has arrived and is peer-bound. | The only *genesis*. |
 

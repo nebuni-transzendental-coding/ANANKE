@@ -98,8 +98,8 @@ const MUST_BLOCK_CASES = [
     },
     {
         name: 'A forged Bezeugung from a stranger has no effect',
-        desc: 'An attestation from a sender that was never connected is no testimony of the Other.',
-        forgedAttestation: true,
+        desc: 'An attestation from an endpoint that is not the peer is no testimony of the Other.',
+        forgery: { endpoint: 'INVENTED' },
         source: [
             'PROPOSE 99',
             'OFFER',
@@ -108,6 +108,57 @@ const MUST_BLOCK_CASES = [
             'HALT'
         ].join('\n'),
         expect: { status: 'blocked', blockedOp: 'SEAL' }
+    },
+
+    // --- Sender forgery (added 2026-10-08) -------------------------------
+    // The case above used a made-up stranger - exactly the sender the peer binding
+    // was built to reject. A message that simply CLAIMED the peer's name got
+    // through: one context, no peer on the bus, Value(42). The bus accepted any
+    // "from". Same lesson as SELF_PEER, one place further out: a forgery test that
+    // tries only the forgery the guard was built for backs only that forgery.
+    {
+        name: "A Bezeugung claiming the peer's name is stamped with its real sender",
+        desc: 'The forger writes from: honest_peer. The bus overwrites it with the name the forger holds.',
+        forgery: { endpoint: 'mallory', claimFrom: 'honest_peer' },
+        source: [
+            'PROPOSE 42',
+            'OFFER',
+            'SEAL',
+            'SHOW',
+            'HALT'
+        ].join('\n'),
+        expect: { status: 'blocked', blockedOp: 'SEAL' }
+    },
+    {
+        name: "A connected peer's name cannot be taken over",
+        desc: 'Only the endpoint that connected a name can speak in it. A second claim is refused.',
+        nameTaken: true,
+        source: [
+            'PROPOSE 42',
+            'OFFER',
+            'SEAL',
+            'HALT'
+        ].join('\n'),
+        expect: { constructionError: 'NAME_TAKEN' }
+    },
+
+    // --- The boundary, shipped as a case (added 2026-10-08) ---------------
+    // Not an attack the machine repels, but the place where the claim ends. If the
+    // host itself holds the peer's name, it IS the Other as far as the substrate can
+    // tell. This case runs through on purpose: it pins the boundary to where the
+    // documents say it is, so that it cannot drift silently in either direction.
+    {
+        name: 'Boundary: whoever holds the peer\'s name is the Other (runs through by design)',
+        desc: 'The host answers the offer itself. The claim is about the instruction set, not about who sits behind a name.',
+        hostAsOther: true,
+        source: [
+            'PROPOSE 42',
+            'OFFER',
+            'SEAL',
+            'SHOW',
+            'HALT'
+        ].join('\n'),
+        expect: { status: 'halted', output: ['42'] }
     },
 
     // --- The green counter-example: together it works --------------------
