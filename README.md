@@ -166,6 +166,14 @@ backs only that forgery.**
 > exclusively this: the instruction set contains no path from Potential to Value
 > within a single execution context.
 
+Nor does ANANKE claim that the Other *judges* anything. The peer attests whatever it is
+offered: `ATTEST` takes the next offer in the queue and never looks at the number. A peer
+whose whole program is `ATTEST; HALT` turns a proposed `-999999` into `Value(-999999)`
+(run 2026-11-05). The alterity is mechanical — "a second context" — and the Other is, in
+the end, a rubber stamp that can only withhold by not running. Recorded as an unresolved
+weakness in [DESIGN.md](./DESIGN.md), "The witness attests blindly"; named here so that the
+word *witnessing* is not read as more than that. *(Added 2026-11-05.)*
+
 Likewise: JavaScript as the host is the acknowledged grounding caveat — what counts as
 the public interface (in scope) and what as reaching around it (the trusted host) is
 drawn in [DESIGN.md](./DESIGN.md), Decision E. And: no language for use, no alignment
