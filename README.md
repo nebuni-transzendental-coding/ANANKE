@@ -211,6 +211,11 @@ ANANKE's mechanism has well-known relatives, and the retelling above names the c
 - **"Make illegal states unrepresentable"** — Yaron Minsky's maxim, which the sister
   project [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript)
   carries into grammar. ANANKE moves it from what can be written to what can be performed.
+- **Mutation testing** — DeMillo, Lipton and Sayward, "Hints on Test Data Selection",
+  *IEEE Computer* 11(4), 1978: a suite is only as strong as the faults it has been shown to
+  catch. The two refutations above are that lesson learned the hard way — the forgery test
+  had been shown to catch one forger, the made-up stranger, and no other. *(Added
+  2026-11-05.)*
 
 ---
 
