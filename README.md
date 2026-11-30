@@ -1,7 +1,7 @@
 # ANANKE
 
 **Type:** research artifact · not an application
-**Status:** 12/12 green — 11 must-block cases, 1 boundary case (`npm test`, 2026-10-08)
+**Status:** 12/12 green — 11 must-block cases, 1 boundary case (`npm test`, 2026-11-30)
 **Runs:** `node demo/alone_and_together.js` — no dependencies; tested on Node.js 22 and 24
 **Not included:** a language for use, an alignment contribution, a proof (only an exhaustion argument), TCP transport
 
@@ -267,7 +267,7 @@ both are documented above, and both are now test cases.
 | | |
 |---|---|
 | [CONCEPT.md](./CONCEPT.md) | Why this presupposition, the failure at the retelling test, the hard claim boundary |
-| [DESIGN.md](./DESIGN.md) | Instruction set, exhaustion argument, decisions A–D, known weaknesses |
+| [DESIGN.md](./DESIGN.md) | Instruction set, exhaustion argument, decisions A–E, known weaknesses |
 | [GLOSSARY.md](./GLOSSARY.md) | Binding terms — which of them are technical and which may never be load-bearing |
 
 Predecessor: [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript) — there

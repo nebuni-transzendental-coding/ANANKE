@@ -1,6 +1,6 @@
 # ANANKE — Instruction Set and Argument
 
-As of: 2026-10-08 · Supplements [CONCEPT.md](./CONCEPT.md)
+As of: 2026-11-30 · Supplements [CONCEPT.md](./CONCEPT.md)
 
 ---
 
@@ -133,7 +133,7 @@ main claim was false all the same.
 2. `drain()` discards a context's own messages and binds a Bezeugung to the identity of
    the peer — an attestation from just any foreign sender is no testimony of the Other.
 
-> **KORREKTUR 2026-10-08:** Bolt 2 compared a name **the sender wrote itself**. The bus
+> **Correction 2026-10-08:** Bolt 2 compared a name **the sender wrote itself**. The bus
 > delivered any `from`, so the binding held against a stranger who gave its own name and
 > against nobody who gave the peer's. See Decision E.
 
@@ -163,8 +163,12 @@ line this decision draws is therefore:
 
 > **In scope:** everything that can be done through the public interface — `Context`
 > options, `Bus#connect`, an endpoint's `send`/`poll`. **Out of scope:** reaching
-> around it — replacing modules, patching the runtime, or handing a context a transport
-> of one's own that does not stamp the sender. Decision C makes the transport
+> around it — replacing modules, patching the runtime, handing a context a transport
+> of one's own that does not stamp the sender, or writing to a context's fields
+> directly. `attestations`, `stack`, `peer` and the other fields are plain, mutable
+> JavaScript properties: a lone context running `PROPOSE 42; OFFER; SEAL; SHOW; HALT`
+> blocks at `SEAL`, and halts with output `42` after `ctx.attestations.add('solo#0')`
+> (run 2026-11-30). That is the trusted base being bypassed, not the instruction set. Decision C makes the transport
 > interchangeable; stamping the sender is the one promise every transport has to keep.
 > That is the JavaScript host as the acknowledged trusted base.
 
