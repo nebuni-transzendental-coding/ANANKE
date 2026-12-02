@@ -17,7 +17,10 @@ abstract: >-
   proof. Deliberately narrow: an in-memory bus stands in for a transport, and two
   earlier versions of the central claim are documented as refuted rather than
   removed - one was 7/7 green while a peer === self configuration made it false,
-  the other 9/9 green while a message claiming the peer's name did. Built with AI
+  the other 9/9 green while a message claiming the peer's name did. Since 0.0.2, an
+  open-world check - more contexts, a lossy transport, forging tenants - finds no
+  violation, and shows that on a shared bus the Other is whoever connects a name
+  first (OPEN_WORLD.md). Built with AI
   assistance; see the README, "How this was made".
 keywords:
   - research-artifact
@@ -26,5 +29,5 @@ keywords:
   - instruction-set
   - transcendental-coding
 license: MIT
-version: 0.0.1
+version: 0.0.2
 date-released: "2026-12-02"
