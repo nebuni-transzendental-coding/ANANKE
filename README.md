@@ -1,7 +1,7 @@
 # ANANKE
 
 **Type:** research artifact · not an application
-**Status:** 12/12 green — 11 must-block cases, 1 boundary case (`npm test`, 2026-11-30)
+**Status:** 12/12 green — 11 must-block cases, 1 boundary case · open world: 6/6, holds with more contexts, a lossy transport and forging tenants (`npm test`, `npm run open-world`, 2026-12-02)
 **Runs:** `node demo/alone_and_together.js` — no dependencies; tested on Node.js 22 and 24
 **Not included:** a language for use, an alignment contribution, a proof (only an exhaustion argument), TCP transport
 
@@ -119,12 +119,14 @@ missing, and it is not claimed.
 ```bash
 npm test    # 11 must-block cases + 1 boundary case
 npm run demo
+npm run open-world   # F4: more contexts, lossy transport, foreign tenants (OPEN_WORLD.md)
 ```
 
 | | |
 |---|---|
 | Instruction set | 7 ops, fully implemented |
 | MUST-BLOCK suite | 12/12 green: 11 must-block cases (incl. 2 configuration and 2 channel attacks), 1 boundary case that runs through by design |
+| Open world (F4) | 6/6: 2000 random worlds each with 3–6 contexts, with a transport that delays, reorders and drops, and with forging tenants — no violation; two negative controls fire. See [OPEN_WORLD.md](./OPEN_WORLD.md) |
 | Transport | in-memory bus (v0), lossless and delivering immediately; the bus, not the sender, writes the sender's name (Decision E); no TCP transport |
 | Maturity | **Early concept validation.** The core claim runs; everything else is missing. |
 
@@ -178,6 +180,12 @@ Likewise: JavaScript as the host is the acknowledged grounding caveat — what c
 the public interface (in scope) and what as reaching around it (the trusted host) is
 drawn in [DESIGN.md](./DESIGN.md), Decision E. And: no language for use, no alignment
 contribution, no revolution in computer science.
+
+Nor that the Other is a *particular* one. On a bus with other tenants, whoever connects
+a name first is the Other for every context that names it as peer — and the context
+meant to hold that name can no longer be built (`NAME_TAKEN`). A value then comes about
+with no `ATTEST` executed anywhere. Run as W4 in [OPEN_WORLD.md](./OPEN_WORLD.md).
+*(Added 2026-12-02.)*
 
 These limits are stated here because the credibility of the work depends on their being
 named as clearly as the success.
@@ -251,6 +259,12 @@ to withdraw (the two refutations above among them), and what to publish. Code an
 were drafted together with the models and kept only after they had been run and checked;
 the status line at the top is a measured run, with its command and date.
 
+`OPEN_WORLD.md` and `tests/open_world.js` came later (2026-12-02): a critique by another
+model (Grok, xAI) demanded an open world, Claude Opus 5.5 drafted a fourth filter for it
+in the sister project KARENZ, and ANANKE is the first artifact it was applied to without
+having been written against it. Predictions first, then the script; the document says
+what the run is worth.
+
 ---
 
 ## Refute this
@@ -268,6 +282,7 @@ both are documented above, and both are now test cases.
 |---|---|
 | [CONCEPT.md](./CONCEPT.md) | Why this presupposition, the failure at the retelling test, the hard claim boundary |
 | [DESIGN.md](./DESIGN.md) | Instruction set, exhaustion argument, decisions A–E, known weaknesses |
+| [OPEN_WORLD.md](./OPEN_WORLD.md) | The fourth filter (draft) applied: more contexts, lossy transport, foreign tenants, and who the Other is in an open world |
 | [GLOSSARY.md](./GLOSSARY.md) | Binding terms — which of them are technical and which may never be load-bearing |
 
 Predecessor: [PhiloScript](https://github.com/nebuni-transzendental-coding/PhiloScript) — there

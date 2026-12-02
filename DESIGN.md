@@ -187,6 +187,11 @@ whether the Other is a context, a host or a human, and the claim never said it c
 The suite carries this as a case that **runs through by design**, so the boundary sits
 where the documents say and cannot move unnoticed.
 
+*Addition (2026-12-02):* on a bus with other tenants this is not the host's privilege
+but anyone's — the first to connect a name is the Other — and it has a second side: the
+context meant to hold that name is locked out by `NAME_TAKEN`. Run as W4 in
+[OPEN_WORLD.md](./OPEN_WORLD.md).
+
 **The lesson, one place further out than D's:** *a forgery test that tries only the
 forgery the guard was built for backs only that forgery.*
 
@@ -222,10 +227,17 @@ The last two cases are the green counter-examples: it is not that the machine si
 fails to work at all. The boundary case is green in the other sense — it shows where
 the claim stops.
 
-**What this suite still does not check** (open, named honestly): out-of-order delivery,
-message loss, more than two contexts, a refusing peer, concurrent offers.
-The bus is lossless and delivers immediately. For a "substrate", the operational
-robustness is therefore largely untested.
+**What this suite still does not check** (open, named honestly): ~~out-of-order delivery,
+message loss, more than two contexts, a refusing peer, concurrent offers.~~
+The bus is lossless and delivers immediately. ~~For a "substrate", the operational
+robustness is therefore largely untested.~~
+
+*Update (2026-12-02):* four of the five are now run outside this suite, in
+`tests/open_world.js` — 2000 random worlds each with 3–6 contexts, shared and missing
+peers, a transport that stamps the sender but delays, reorders and drops, and forging
+tenants; no violation, and two negative controls fire. A refusing peer remains
+unchecked: the instruction set has no way to refuse. Details and limits in
+[OPEN_WORLD.md](./OPEN_WORLD.md).
 
 ---
 

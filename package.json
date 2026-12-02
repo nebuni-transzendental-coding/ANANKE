@@ -6,7 +6,8 @@
   "main": "src/vm.js",
   "scripts": {
     "test": "node tests/run_node.js",
-    "demo": "node demo/alone_and_together.js"
+    "demo": "node demo/alone_and_together.js",
+    "open-world": "node tests/open_world.js"
   },
   "keywords": [
     "virtual-machine",

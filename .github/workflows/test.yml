@@ -27,3 +27,5 @@ jobs:
       # No install step: the project has no dependencies, and npm test runs
       # node against the tree as checked out.
       - run: npm test
+      # OPEN_WORLD.md: more contexts, lossy transport, foreign tenants, negative controls.
+      - run: npm run open-world
