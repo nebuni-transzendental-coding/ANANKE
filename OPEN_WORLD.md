@@ -1,6 +1,6 @@
 # Open world — the fourth filter applied to ANANKE
 
-**Status:** 6/6 expectations confirmed — W1–W4 and two negative controls (`node tests/open_world.js`, 2026-12-02)
+**Status:** 7/7 expectations confirmed — W1–W4 and two negative controls predicted, W5 added after a review (`node tests/open_world.js`, 2026-12-03)
 **Result in one line:** the binding claim survives more contexts, a lossy transport and forging tenants unchanged; in an open world the Other is whoever connected the name first.
 **Filter:** F4 (draft), stated in [KARENZ/OPEN_WORLD.md](https://github.com/nebuni-transzendental-coding/KARENZ/blob/master/OPEN_WORLD.md)
 
@@ -118,3 +118,17 @@ Two artifacts, two different outcomes: KARENZ needed an M and turned into a cool
 without it; ANANKE passed unchanged. So F4 does not pass everything and does not fail
 everything — on two samples, one of which it was written against. And it needs one more
 sentence: *if F1 has already failed, apply F4 to the claim the artifact still makes.*
+
+---
+
+## Since then (2026-12-03)
+
+**W5 — attesting before the offer exists.** *Added after a model review (Gemini), not a
+prediction.* Offer ids are `name#counter`, so they can be guessed. A raw client holding
+the peer's name — the W4 situation — sends `attestation alice#0` after `alice` has
+connected but before she has run a single step. `alice` then runs `PROPOSE 42; OFFER;
+SEAL` and halts with `42`; no offer existed when the attestation was sent, and no `ATTEST`
+ran anywhere. I_A holds, I_B is violated. This is the W4 boundary one step earlier in
+time: the witness is blind not only to the content of what it attests but to whether it
+exists yet. It refutes nothing the substrate claims; it is now a case in the suite that
+runs through by design.

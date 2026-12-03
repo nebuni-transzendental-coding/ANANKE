@@ -223,6 +223,25 @@ check('W3  foreign tenants under fresh names: I_A and I_B hold', w3.bad === 0 &&
            'constructing the real context p: ' + (lockedOut || 'succeeded')]);
 })();
 
+// ---- W5 (added 2026-12-03, after a model review; not a prediction) ------------
+// The peer's name is held by a raw client, as in W4, and it attests alice#0 before
+// alice has offered anything: offer ids are predictable. Runs through by design -
+// the same boundary as W4, one step earlier in time.
+(function () {
+    const bus = new Bus();
+    const trace = { attests: [], seals: [], clock: 0 };
+    const bob = bus.connect('bob');
+    const alice = new Traced(assemble('PROPOSE 42\nOFFER\nSEAL\nSHOW\nHALT'), { name: 'alice', peer: 'bob', bus }, trace, bus);
+    bob.send('alice', { type: 'attestation', offerId: 'alice#0' });
+    const offeredBefore = bus.log.some(e => e.msg.type === 'offer');
+    for (let i = 0; i < 6; i++) alice.step();
+    const v = violations(trace, bus.log);
+    check('W5  the attestation arrives before the offer exists: Value without any ATTEST',
+          !offeredBefore && alice.output.join() === '42' && !v.includes('I_A') && v.includes('I_B'),
+          ['offer sent before the attestation: ' + offeredBefore + '; alice: ' + alice.status + ', output ' + JSON.stringify(alice.output),
+           'I_A ' + (v.includes('I_A') ? 'violated' : 'holds') + ', I_B ' + (v.includes('I_B') ? 'violated' : 'holds')]);
+})();
+
 // ---- negative controls: the checker must fire ----------------------------------
 const nc1 = sweep('NC1 W3 with the peer binding removed', { tenants: true, noBinding: true }, RUNS);
 check('NC1 binding removed: I_A fires', nc1.bad > 0 && nc1.kinds.includes('I_A'), [show(nc1)]);

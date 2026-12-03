@@ -38,12 +38,19 @@ function assemble(source) {
             if (parts.length < 2) {
                 throw new Error('Line ' + (i + 1) + ': ' + op + ' needs an argument.');
             }
+            // Added 2026-12-03: extra words after an instruction were silently dropped.
+            if (parts.length > 2) {
+                throw new Error('Line ' + (i + 1) + ': ' + op + ' takes one argument, not ' + (parts.length - 1) + '.');
+            }
             const n = Number(parts[1]);
             if (!isFinite(n)) {
                 throw new Error('Line ' + (i + 1) + ': "' + parts[1] + '" is not a number.');
             }
             program.push({ op: op, arg: n, line: i + 1 });
         } else if (OPS_NO_ARG.indexOf(op) !== -1) {
+            if (parts.length > 1) {
+                throw new Error('Line ' + (i + 1) + ': ' + op + ' takes no argument.');
+            }
             program.push({ op: op, arg: null, line: i + 1 });
         } else {
             throw new Error('Line ' + (i + 1) + ': unknown instruction "' + parts[0] + '".');

@@ -1,6 +1,6 @@
 {
   "name": "ananke",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "private": true,
   "description": "A virtual machine on which no single execution context can constitute a value",
   "main": "src/vm.js",

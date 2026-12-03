@@ -258,6 +258,12 @@ rescued the operational claim, they did not resolve the co-signature criticism. 
 as *who* attests changes nothing about *what* comes about, the witness is fungible — and
 that is precisely where ANANKE fails the retelling test (see [CONCEPT.md](./CONCEPT.md)).
 
+*Addition (2026-12-03):* the witness need not even wait for an offer. Offer ids are
+predictable, so whoever holds the peer's name can attest `alice#0` before `alice` has
+proposed anything, and her `SEAL` succeeds as soon as she gets there (W5 in
+[OPEN_WORLD.md](./OPEN_WORLD.md)). Unpredictable ids would close that one path; they
+would not change who the witness is.
+
 The obvious way out — the witness co-determines the content of the value — was examined
 and **rejected**: the result would be `f(proposal, contribution)`, a two-place function,
 that is, a *more familiar* category than the one being escaped.

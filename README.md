@@ -1,7 +1,7 @@
 # ANANKE
 
 **Type:** research artifact · not an application
-**Status:** 12/12 green — 11 must-block cases, 1 boundary case · open world: 6/6, holds with more contexts, a lossy transport and forging tenants (`npm test`, `npm run open-world`, 2026-12-02)
+**Status:** 12/12 green — 11 must-block cases, 1 boundary case · open world: 7/7, holds with more contexts, a lossy transport and forging tenants (`npm test`, `npm run open-world`, 2026-12-03)
 **Runs:** `node demo/alone_and_together.js` — no dependencies; tested on Node.js 22 and 24
 **Not included:** a language for use, an alignment contribution, a proof (only an exhaustion argument), TCP transport
 
@@ -126,7 +126,7 @@ npm run open-world   # F4: more contexts, lossy transport, foreign tenants (OPEN
 |---|---|
 | Instruction set | 7 ops, fully implemented |
 | MUST-BLOCK suite | 12/12 green: 11 must-block cases (incl. 2 configuration and 2 channel attacks), 1 boundary case that runs through by design |
-| Open world (F4) | 6/6: 2000 random worlds each with 3–6 contexts, with a transport that delays, reorders and drops, and with forging tenants — no violation; two negative controls fire. See [OPEN_WORLD.md](./OPEN_WORLD.md) |
+| Open world (F4) | 7/7: 2000 random worlds each with 3–6 contexts, with a transport that delays, reorders and drops, and with forging tenants — no violation; two negative controls fire; the name boundary shown twice (W4, W5). See [OPEN_WORLD.md](./OPEN_WORLD.md) |
 | Transport | in-memory bus (v0), lossless and delivering immediately; the bus, not the sender, writes the sender's name (Decision E); no TCP transport |
 | Maturity | **Early concept validation.** The core claim runs; everything else is missing. |
 
@@ -185,7 +185,9 @@ Nor that the Other is a *particular* one. On a bus with other tenants, whoever c
 a name first is the Other for every context that names it as peer — and the context
 meant to hold that name can no longer be built (`NAME_TAKEN`). A value then comes about
 with no `ATTEST` executed anywhere. Run as W4 in [OPEN_WORLD.md](./OPEN_WORLD.md).
-*(Added 2026-12-02.)*
+*(Added 2026-12-02.)* The holder of that name can even attest in advance: offer ids are
+predictable (`alice#0`), so an attestation sent before `alice` has offered anything still
+seals her value (W5, *added 2026-12-03*).
 
 These limits are stated here because the credibility of the work depends on their being
 named as clearly as the success.
